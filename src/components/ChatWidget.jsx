@@ -1,12 +1,25 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import quickLogo from '../assets/quick-ed-logo.webp';
+import { FiMessageCircle } from 'react-icons/fi';
 import './ChatWidget.css';
 
-const API_BASE = (import.meta.env.VITE_CHAT_API_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
 const MAX_CHARS = 500;
 const HISTORY_LIMIT = 6;
 const WELCOME_ID = 'welcome';
 const REQUEST_TIMEOUT_MS = 60000;
+const POSITION_KEY = 'qe-chat-position';
+const MARGIN = 8;
+const clampPosition = (x, y, w, h) => {
+  const viewport = window.visualViewport;
+  const left = viewport?.offsetLeft || 0;
+  const top = viewport?.offsetTop || 0;
+  const width = viewport?.width || window.innerWidth;
+  const height = viewport?.height || window.innerHeight;
+  return {
+    x: Math.max(left + MARGIN, Math.min(x, left + Math.max(MARGIN, width - w - MARGIN))),
+    y: Math.max(top + MARGIN, Math.min(y, top + Math.max(MARGIN, height - h - MARGIN))),
+  };
+};
 
 const WELCOME =
   "Hi! I'm the Quick Ed Assistant. Ask me about our five programs, trainers, tools, brochure, enrollment, fees, batches or placement support.";
@@ -51,7 +64,106 @@ export default function ChatWidget({ initialOpen = false }) {
   const endRef = useRef(null);
   const inputRef = useRef(null);
   const launcherRef = useRef(null);
+  const panelRef = useRef(null);
+  const bodyRef = useRef(null);
+  const dragRef = useRef(null);
+  const suppressClick = useRef(false);
+  const [position, setPosition] = useState(null);
+  const [customPosition, setCustomPosition] = useState(false);
+  const customPositionRef = useRef(false);
+  const positionRef = useRef(null);
+  const [launcherSize, setLauncherSize] = useState({ width: 52, height: 52 });
   const nextId = useRef(1);
+
+  const place = useCallback((point, persist = false) => {
+    const rect = launcherRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const next = clampPosition(point.x, point.y, rect.width, rect.height);
+    positionRef.current = next;
+    setPosition(next);
+    customPositionRef.current = true;
+    setCustomPosition(true);
+    setLauncherSize({ width: rect.width, height: rect.height });
+    if (persist) {
+      setCustomPosition(true);
+      try { localStorage.setItem(POSITION_KEY, JSON.stringify(next)); } catch { /* Storage unavailable. */ }
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    const launcher = launcherRef.current;
+    if (!launcher) return;
+    const rect = launcher.getBoundingClientRect();
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(POSITION_KEY)); } catch { /* Use default position. */ }
+    if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+      setCustomPosition(true);
+      place(saved);
+    } else {
+      positionRef.current = { x: rect.left, y: rect.top };
+      setLauncherSize({ width: rect.width, height: rect.height });
+    }
+    const resize = () => {
+      const current = positionRef.current;
+      if (current) {
+        if (customPositionRef.current) place(current);
+        else {
+          const bounds = launcher.getBoundingClientRect();
+          positionRef.current = { x: bounds.left, y: bounds.top };
+          setLauncherSize({ width: bounds.width, height: bounds.height });
+        }
+      }
+    };
+    const visualViewport = window.visualViewport;
+    window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', resize);
+    visualViewport?.addEventListener('resize', resize);
+    visualViewport?.addEventListener('scroll', resize);
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize);
+    observer?.observe(launcher);
+    return () => {
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('orientationchange', resize);
+      visualViewport?.removeEventListener('resize', resize);
+      visualViewport?.removeEventListener('scroll', resize);
+      observer?.disconnect();
+    };
+  }, [place]);
+
+  const pointerDown = (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    dragRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, moved: false };
+    suppressClick.current = false;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const pointerMove = (event) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    drag.moved = true;
+    event.currentTarget.classList.add('is-dragging');
+    place({ x: drag.left + dx, y: drag.top + dy });
+  };
+  const pointerEnd = (event) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    if (drag.moved && positionRef.current) {
+      suppressClick.current = true;
+      place(positionRef.current, true);
+    }
+    dragRef.current = null;
+    event.currentTarget.classList.remove('is-dragging');
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+  };
+  const moveWithKeyboard = (event) => {
+    const delta = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (!delta || !positionRef.current) return;
+    event.preventDefault();
+    const step = event.shiftKey ? 32 : 10;
+    place({ x: positionRef.current.x + delta[0] * step, y: positionRef.current.y + delta[1] * step }, true);
+  };
 
   const closeChat = useCallback(() => {
     setOpen(false);
@@ -59,8 +171,31 @@ export default function ChatWidget({ initialOpen = false }) {
   }, []);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    if (!open || !bodyRef.current) return;
+    const body = bodyRef.current;
+    body.scrollTo({ top: body.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }, [messages, busy, open]);
+
+  useLayoutEffect(() => {
+    if (!open || !panelRef.current) return;
+    const panel = panelRef.current;
+    const viewport = window.visualViewport;
+    const update = () => {
+      const height = viewport?.height || window.innerHeight;
+      const bottom = Math.max(0, window.innerHeight - (viewport?.offsetTop || 0) - height);
+      panel.style.setProperty('--chat-viewport-height', `${height}px`);
+      panel.style.setProperty('--chat-viewport-bottom', `${bottom}px`);
+    };
+    update();
+    viewport?.addEventListener('resize', update);
+    viewport?.addEventListener('scroll', update);
+    window.addEventListener('resize', update);
+    return () => {
+      viewport?.removeEventListener('resize', update);
+      viewport?.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -96,7 +231,7 @@ export default function ChatWidget({ initialOpen = false }) {
       const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
       try {
-        const res = await fetch(`${API_BASE}/api/chat`, {
+        const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message: text, history }),
@@ -166,8 +301,16 @@ export default function ChatWidget({ initialOpen = false }) {
   return (
     <>
       <div
+        ref={panelRef}
         className={`qed-chat-panel ${open ? 'is-open' : ''}`}
+        style={customPosition && position ? {
+          left: Math.max(MARGIN, Math.min(position.x + launcherSize.width - Math.min(392, window.innerWidth - 2 * MARGIN), window.innerWidth - Math.min(392, window.innerWidth - 2 * MARGIN) - MARGIN)),
+          top: Math.max(MARGIN, Math.min(position.y + launcherSize.height / 2 > window.innerHeight / 2 ? position.y - Math.min(640, window.innerHeight - 2 * MARGIN) - MARGIN : position.y + launcherSize.height + MARGIN, window.innerHeight - Math.min(640, window.innerHeight - 2 * MARGIN) - MARGIN)),
+          right: 'auto', bottom: 'auto', width: 'min(392px, calc(100vw - 16px))', height: 'min(640px, calc(100dvh - 16px))',
+        } : undefined}
         role="dialog"
+        aria-hidden={!open}
+        inert={!open || undefined}
         aria-label="Quick Ed Assistant"
       >
         <header className="qed-chat-header">
@@ -175,7 +318,8 @@ export default function ChatWidget({ initialOpen = false }) {
             <img src={quickLogo} alt="" />
           </span>
           <div className="qed-chat-heading">
-            <span className="qed-chat-title">Quick Ed Assistant</span>
+            <span className="qed-chat-title">Quick Ed Support</span>
+            <span className="qed-chat-subtitle">Admissions &amp; Student Assistance</span>
             <span className="qed-chat-status">
               <i aria-hidden="true" /> Online
             </span>
@@ -203,7 +347,7 @@ export default function ChatWidget({ initialOpen = false }) {
           </div>
         </header>
 
-        <div className="qed-chat-body" role="log" aria-live="polite">
+        <div className="qed-chat-body" ref={bodyRef} role="log" aria-live="polite">
           {messages.map((m) => (
             <div key={m.id} className={`qed-chat-row ${m.role}`}>
               {m.role === 'assistant' && (
@@ -275,23 +419,25 @@ export default function ChatWidget({ initialOpen = false }) {
         ref={launcherRef}
         type="button"
         className={`qed-chat-launcher ${open ? 'is-open' : ''}`}
-        onClick={() => setOpen(true)}
-        aria-label="Chat with Quick Ed Assistant"
+        onClick={() => {
+          if (suppressClick.current) { suppressClick.current = false; return; }
+          setOpen(true);
+        }}
+        onPointerDown={pointerDown}
+        onPointerMove={pointerMove}
+        onPointerUp={pointerEnd}
+        onPointerCancel={pointerEnd}
+        onLostPointerCapture={pointerEnd}
+        onKeyDown={moveWithKeyboard}
+        style={customPosition && position ? { left: position.x, top: position.y, right: 'auto', bottom: 'auto' } : undefined}
+        aria-label="Need help? Chat with us"
+        aria-description="Drag to move, or use arrow keys. Hold Shift for larger steps."
         aria-expanded={open}
       >
-        <span className="qed-chat-launcher-avatar">
-          <span className="qed-chat-launcher-photo">
-            <img src={quickLogo} alt="" />
-          </span>
-          <span className="qed-chat-launcher-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 3C6.9 3 3 6.4 3 10.6c0 2.3 1.2 4.3 3.2 5.7-.2 1.2-.8 2.3-1.7 3.2-.2.2 0 .6.3.6 2 0 3.7-.7 5-1.7 1 .3 2.1.4 3.2.4 5.1 0 9-3.4 9-7.6S17.1 3 12 3z" />
-            </svg>
-          </span>
-        </span>
+        <FiMessageCircle className="qed-chat-pill-icon" aria-hidden="true" />
         <span className="qed-chat-launcher-copy">
           <span className="qed-chat-launcher-title">Need help?</span>
-          <span className="qed-chat-launcher-sub">Let's chat</span>
+          <span className="qed-chat-launcher-sub">Chat with us</span>
         </span>
       </button>
     </>

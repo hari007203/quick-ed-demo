@@ -4,23 +4,18 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    proxy: { '/api': { target: 'http://127.0.0.1:8000', changeOrigin: true } },
+  },
+  preview: {
+    proxy: { '/api': { target: 'http://127.0.0.1:8000', changeOrigin: true } },
+  },
   build: {
-    // Enable CSS minification
     cssMinify: true,
-    // Split vendor chunks to improve long-term caching
-    // Vite 8 (rolldown) requires manualChunks to be a function
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
-            return 'vendor-react';
-          }
-          if (id.includes('node_modules/swiper')) {
-            return 'vendor-swiper';
-          }
-          if (id.includes('node_modules/react-icons')) {
-            return 'vendor-icons';
-          }
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/scheduler/')) return 'vendor-react';
         },
       },
     },

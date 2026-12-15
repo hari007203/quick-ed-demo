@@ -27,9 +27,9 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: rgba(163, 28, 27, 0.12);
-  border: 1px solid rgba(163, 28, 27, 0.35);
-  color: #A31C1B;
+  background: rgba(217, 75, 19, 0.12);
+  border: 1px solid rgba(217, 75, 19, 0.35);
+  color: #D94B13;
   font-family: 'Inter', sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
@@ -38,15 +38,15 @@
   margin-bottom: 20px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  box-shadow: 0 0 20px rgba(163, 28, 27, 0.2);
+  box-shadow: 0 0 20px rgba(217, 75, 19, 0.2);
 }
 
 .dot-pulse {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #A31C1B;
-  box-shadow: 0 0 10px #A31C1B, 0 0 20px rgba(163, 28, 27, 0.6);
+  background: #D94B13;
+  box-shadow: 0 0 10px #D94B13, 0 0 20px rgba(217, 75, 19, 0.6);
   animation: pulseNeon 2s infinite;
 }
 
@@ -67,16 +67,16 @@
 }
 
 .title-gradient {
-  background: linear-gradient(135deg, #FFFFFF 0%, #D6DDD8 40%, #A31C1B 100%);
+  background: linear-gradient(135deg, #FFFFFF 0%, #DDDAD6 40%, #D94B13 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 25px rgba(163, 28, 27, 0.35));
+  filter: drop-shadow(0 0 25px rgba(217, 75, 19, 0.35));
 }
 
 .courses-subtitle {
   font-family: 'Inter', sans-serif;
   font-size: 1.15rem;
-  color: #9BA69F;
+  color: #A6A19B;
   line-height: 1.6;
   margin: 0 auto 36px;
 }
@@ -98,25 +98,25 @@
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: #171717;
-  color: #D6DDD8;
+  color: #DDDAD6;
   cursor: pointer;
   backdrop-filter: blur(12px);
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .filter-pill:hover {
-  border-color: rgba(163, 28, 27, 0.4);
+  border-color: rgba(217, 75, 19, 0.4);
   color: #FFFFFF;
   transform: translateY(-2px);
-  background: rgba(163, 28, 27, 0.14);
+  background: rgba(217, 75, 19, 0.14);
 }
 
 .filter-pill.active {
-  background: #A31C1B;
+  background: #D94B13;
   color: #FFFFFF;
   font-weight: 700;
-  border-color: #A31C1B;
-  box-shadow: 0 0 20px rgba(163, 28, 27, 0.4);
+  border-color: #D94B13;
+  box-shadow: 0 0 20px rgba(217, 75, 19, 0.4);
 }
 
 /* Courses Cards Grid */
@@ -212,7 +212,7 @@
 .course-stats-bar {
   display: flex;
   align-items: center;
-  background: rgba(6, 9, 18, 0.7);
+  background: rgba(18, 14, 6, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 14px;
   padding: 12px 18px;
@@ -313,7 +313,7 @@
   padding: 12px 18px;
   border: none;
   border-radius: 12px;
-  color: #FFFFFF;
+  color: #150B07;
   cursor: pointer;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -339,9 +339,9 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(233, 153, 40, 0.3);
   z-index: 2000;
-  border: 1px solid rgba(16, 185, 129, 0.4);
+  border: 1px solid rgba(233, 153, 40, 0.4);
   animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -364,7 +364,7 @@
   display: block;
   font-family: 'Inter', sans-serif;
   font-size: 1rem;
-  color: #34D399;
+  color: #D39834;
 }
 
 .toast-content p {
@@ -374,7 +374,7 @@
 }
 
 .toast-content span {
-  color: #38BDF8;
+  color: #F8B738;
   font-weight: 700;
 }
 
@@ -397,7 +397,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(6, 8, 18, 0.82);
+  background: rgba(18, 14, 6, 0.82);
   backdrop-filter: blur(14px);
   display: flex;
   align-items: center;
@@ -407,14 +407,14 @@
 }
 
 .syllabus-modal-content {
-  background: #0D1224;
+  background: #241C0D;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 24px;
   max-width: 640px;
   width: 100%;
   max-height: 85vh;
   overflow-y: auto;
-  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(124, 58, 237, 0.2);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(237, 176, 58, 0.2);
   animation: modalScale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -563,7 +563,7 @@
   padding: 11px 24px;
   border: none;
   border-radius: 12px;
-  color: #FFFFFF;
+  color: #150B07;
   cursor: pointer;
   box-shadow: 0 0 20px currentColor;
 }
@@ -600,6 +600,6 @@
   .syllabus-modal-overlay {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: rgba(6, 8, 18, 0.96);
+    background: rgba(18, 14, 6, 0.96);
   }
 }

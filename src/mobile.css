@@ -1,0 +1,127 @@
+/* Small screens keep the existing visual system and section animations. */
+.growth-circuits-mobile { display: none; }
+
+/* Defer layout and painting of offscreen grids. Dialogs remain outside these grids. */
+@supports (content-visibility: auto) {
+  .course-grid-section .corp-course-grid { content-visibility: auto; contain-intrinsic-size: auto 920px; }
+  .tech-section .tech-grid { content-visibility: auto; contain-intrinsic-size: auto 560px; }
+  .faculty-showcase .faculty-grid { content-visibility: auto; contain-intrinsic-size: auto 560px; }
+}
+@media (max-width: 767px) {
+  .course-grid-section .corp-course-grid { contain-intrinsic-size: auto 1800px; }
+  .tech-section .tech-grid, .faculty-showcase .faculty-grid { contain-intrinsic-size: auto 1050px; }
+}
+
+@media (max-width: 920px) {
+  html { scroll-padding-top: 68px; }
+  .qed-navbar-content { height: 64px; }
+  .qed-mobile-toggle { min-width: 44px; min-height: 44px; }
+  .qed-mobile-drawer {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .qed-mobile-link { min-height: 44px; }
+  .about-agency-section { padding-top: 88px; }
+  .agency-container { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .agency-text-col { max-width: 680px; }
+  .agency-visual-col { display: grid; }
+  .growth-tree { max-width: 480px; }
+  .hero-highlights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .course-grid-section .corp-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tech-section .tech-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-leadership-page { padding-top: 88px; }
+}
+
+@media (max-width: 767px) {
+  body { overscroll-behavior-y: auto; }
+  .corp-container, .agency-container, .hero-highlights-wrap, .why-choose-container,
+  .contact-strip-container, .qed-footer-container, .qed-navbar-content {
+    width: calc(100% - 32px);
+  }
+  .corporate-section, .why-choose-section, .contact-strip-section { padding-block: clamp(40px, 9vw, 64px); }
+  .corp-section-head, .why-header { margin-bottom: 24px; }
+  .corp-section-head h2, .why-title, .corp-final-cta h2 { font-size: clamp(1.75rem, 7vw, 2.25rem); }
+  .about-agency-section { padding-block: 84px 24px; }
+  .agency-hero-title { font-size: clamp(2rem, 9vw, 2.5rem); line-height: 1.12; }
+  .agency-text-col { gap: 14px; }
+  .agency-lead-paragraph { font-size: 1rem; line-height: 1.6; }
+  .agency-actions-row { gap: 10px; }
+  .agency-actions-row :is(button, a) { min-height: 44px; }
+  .growth-tree { aspect-ratio: 520 / 480; }
+  .growth-circuits { display: none; }
+  .growth-circuits-mobile { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .growth-card { min-height: 44px; padding: 6px 8px; gap: 5px; font-size: clamp(.72rem, 3vw, .9rem); }
+  .growth-icon { flex-basis: 20px; font-size: 1.05rem; }
+  .hero-highlights-wrap { margin-top: 20px; }
+  .hero-highlights-grid { gap: 8px; }
+  .highlight-card { padding: 10px; gap: 8px; min-width: 0; }
+  .highlight-icon-box { flex: 0 0 20px; }
+  .highlight-icon-box svg { width: 20px; height: 20px; }
+  .highlight-title, .highlight-subtitle { font-size: .8rem; overflow-wrap: anywhere; }
+  .course-grid-section .corp-course-grid, .pillars-grid,
+  .contact-strip-section .contact-trio-grid, .faq-layout, .corp-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .course-grid-section .course-grid-card { padding: 20px; }
+  .course-grid-section .corp-link, .faculty-details button { min-height: 44px; }
+  .tech-section .tech-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tech-section .tech-card { padding: 12px; min-height: 124px; }
+  .faculty-showcase .faculty-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .faculty-card, .faculty-card:nth-child(4) { grid-column: auto; }
+  .faculty-card:last-child { grid-column: 1 / -1; width: calc((100% - 12px) / 2); justify-self: center; }
+  .faculty-details { padding: 12px; overflow-wrap: anywhere; }
+  .journey-roadmap, .faq-layout { grid-template-columns: minmax(0, 1fr); }
+  .journey-roadmap { gap: 16px; }
+  .journey-roadmap::before { top: 24px; bottom: 24px; left: 24px; right: auto; width: 2px; height: auto; transform-origin: top; }
+  .journey-step { padding: 0 0 0 64px; min-height: 48px; }
+  .journey-visible .journey-roadmap::before { animation-name: journey-line-vertical; }
+  .corp-final-cta .corp-container { align-items: flex-start; }
+  .qed-footer-root .footer-columns-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .syllabus-overlay, .brochure-modal-overlay, .help-modal-overlay, .admissions-backdrop, .leadership-backdrop, .faculty-backdrop {
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  }
+  .syllabus-content, .brochure-modal-box, .help-modal-box, .admissions-dialog, .leadership-dialog, .faculty-dialog {
+    min-width: 0;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .app-shell .qed-chat-panel {
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: var(--chat-viewport-bottom, 0px) !important;
+    width: 100% !important;
+    height: min(78dvh, 680px) !important;
+    max-height: calc(var(--chat-viewport-height, 100dvh) - env(safe-area-inset-top) - 8px);
+    border-radius: 20px 20px 0 0;
+  }
+  .qed-chat-composer { position: sticky; bottom: 0; }
+  .qed-chat-body > * { flex-shrink: 0; }
+  .qed-chat-chip { min-height: 44px; }
+  .qed-chat-composer { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .qed-chat-input, .corp-admissions-form :is(input, select, textarea), .brochure-modal-box input { font-size: 16px; }
+  .qed-chat-icon-btn, .qed-chat-send, .close-x, .brochure-close, .help-close-btn,
+  .leadership-close, .faculty-close, .admissions-header button { min-width: 44px; min-height: 44px; }
+}
+
+@media (max-width: 640px) {
+  .course-grid-section .corp-course-grid { grid-template-columns: minmax(0, 1fr); }
+  .tech-section .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 641px) and (max-width: 920px) {
+  .tech-section .tech-cell:nth-child(3n) .tech-wire-right,
+  .tech-section .tech-cell:last-child .tech-wire-right,
+  .tech-section .tech-cell:nth-child(n+8) .tech-wire-down { display: none; }
+  .tech-section .tech-cell:not(:nth-child(3n)):not(:last-child) .tech-wire-right,
+  .tech-section .tech-cell:nth-child(-n+7) .tech-wire-down { display: block; }
+}
+
+@media (max-width: 480px) {
+  .qed-footer-root .footer-columns-grid { grid-template-columns: minmax(0, 1fr); }
+  .corp-final-cta .corp-container { flex-direction: column; }
+  .agency-actions-row { flex-direction: column; align-items: stretch; }
+  .agency-actions-row :is(button, a) { justify-content: center; text-align: center; }
+}

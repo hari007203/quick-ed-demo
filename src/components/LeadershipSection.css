@@ -1,0 +1,51 @@
+.leadership-section, .about-leadership-page { padding: var(--section-space) 0; background: var(--cream); }
+.leadership-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  overflow: hidden;
+  border: 1px solid var(--dark-line);
+  border-radius: var(--radius-card);
+  background: var(--brand-black);
+  color: var(--ivory);
+}
+.leadership-portrait { overflow: hidden; min-height: 320px; position: relative; background: #080a0b; }
+.leadership-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; object-position: center top; transform-origin: center top; transition: transform 300ms ease; }
+.leadership-portrait:hover img { transform: scale(1.05); }
+.leadership-copy { padding: clamp(24px, 4vw, 56px); min-width: 0; }
+.leadership-label { color: var(--brand-gold); font: 700 .8rem var(--font-body); text-transform: uppercase; letter-spacing: .08em; }
+.leadership-copy h3, .leadership-dialog h2 { margin: 8px 0 4px; font: 700 clamp(1.75rem, 3vw, 2.5rem)/1.2 var(--font-display); }
+.leadership-role { color: var(--brand-orange); font-weight: 600; margin-bottom: 16px; }
+.leadership-copy > p:not(.leadership-role) { color: var(--line); }
+.leadership-experience { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 22px 0; }
+.leadership-experience > div { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--dark-line); border-radius: 10px; }
+.leadership-experience svg { color: var(--brand-gold); margin-bottom: 4px; }
+.leadership-experience strong { font: 600 .9rem/1.3 var(--font-display); }
+.leadership-experience span { color: var(--line); font-size: .8rem; line-height: 1.4; }
+.leadership-button { padding: 10px 16px; background: var(--brand-orange); color: var(--brand-black); border: 0; border-radius: var(--radius-button); font: 600 1rem var(--font-body); cursor: pointer; }
+.leadership-details { margin-top: 24px; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--white); }
+.leadership-details h2 { font-size: 1.5rem; margin: 12px 0; }
+.leadership-details p, .leadership-details li { color: var(--muted); }
+.leadership-details ul { padding-left: 20px; }
+.leadership-backdrop { position: fixed; inset: 0; z-index: 4000; display: grid; place-items: center; padding: 16px; background: rgb(21 3 0 / 65%); }
+.leadership-dialog { position: relative; width: min(100%, 660px); max-height: 90dvh; overflow: auto; background: var(--white); color: var(--ink); padding: clamp(20px, 4vw, 36px); border-radius: var(--radius-card); }
+.leadership-dialog .leadership-label { color: var(--accent-text); }
+.leadership-dialog h2 { padding-right: 32px; }
+.leadership-dialog h3 { margin: 18px 0 6px; }
+.leadership-dialog p, .leadership-dialog li { color: var(--muted); }
+.leadership-dialog p + p { margin-top: 8px; }
+.leadership-dialog ul { padding-left: 20px; }
+.leadership-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--cream); color: var(--ink); font-size: 1.5rem; cursor: pointer; }
+.leadership-dialog :focus-visible, .leadership-button:focus-visible { outline: 3px solid var(--brand-gold); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .leadership-revealed .leadership-portrait { animation: leadership-mask 800ms ease-out backwards; }
+  .leadership-revealed .leadership-copy > :is(.leadership-label, h3, .leadership-role, p) { animation: leadership-in 700ms 150ms ease-out backwards; }
+  .leadership-revealed .leadership-experience > div { animation: leadership-in 600ms calc(500ms + var(--experience-index) * 150ms) ease-out backwards; }
+}
+@keyframes leadership-mask { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes leadership-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .leadership-panel { grid-template-columns: 1fr; }
+  .leadership-portrait { aspect-ratio: 1792 / 2200; min-height: 0; }
+}
+@media (max-width: 480px) { .leadership-experience { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .leadership-portrait img { transition: none; } .leadership-portrait:hover img { transform: none; } }

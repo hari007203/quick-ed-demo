@@ -1,0 +1,9 @@
+.git
+node_modules
+dist
+backend
+backup-*
+.env
+.env.*
+**/.env
+**/.env.*

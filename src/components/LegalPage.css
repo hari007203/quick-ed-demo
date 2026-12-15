@@ -1,0 +1,5 @@
+.legal-page { padding-top: 112px; min-height: 65vh; }
+.legal-page-copy { max-width: 760px; color: var(--muted); line-height: 1.7; }
+.legal-page-copy h2 { color: var(--ink); font-size: clamp(1.3rem, 3vw, 1.7rem); margin: 28px 0 8px; }
+.legal-page-copy a { color: var(--accent-text); text-decoration: underline; overflow-wrap: anywhere; }
+.legal-home { display: inline-block; margin-top: 28px; }

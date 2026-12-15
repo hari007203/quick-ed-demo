@@ -1,10 +1,10 @@
 /* Footer: Logo | Quick Links | Contact Us | Social Media Logos
-   Theme: #050B08 (Main) + #0B1712 (Secondary) + #101B16 (Cards)
-   Accents: #A31C1B (Brand Red) + #D92332 (Highlight Red)
+   Theme: #150B07 (Main) + #1D100B (Secondary) + #26160E (Cards)
+   Accents: #D94B13 (Brand Red) + #FF6A1C (Highlight Red)
    Typography: Space Grotesk (Headings) + Inter (Body)
 */
 .qed-footer-root {
-  background: #050B08;
+  background: #150B07;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 54px 24px 30px;
   position: relative;
@@ -31,7 +31,7 @@
 .footer-tagline {
   font-family: var(--font-body, 'Inter', sans-serif);
   font-size: 0.9rem;
-  color: #94A3A0;
+  color: #BDAA98;
   line-height: 1.68;
   margin: 18px 0 16px;
 }
@@ -40,9 +40,9 @@
   font-family: var(--font-display, 'Space Grotesk', sans-serif);
   font-size: 0.72rem;
   font-weight: 700;
-  color: #D92332;
-  background: rgba(163, 28, 27, 0.12);
-  border: 1px solid rgba(217, 35, 50, 0.35);
+  color: #FF6A1C;
+  background: rgba(217, 75, 19, 0.12);
+  border: 1px solid rgba(255, 106, 28, 0.35);
   padding: 4px 14px;
   border-radius: 999px;
   width: fit-content;
@@ -53,7 +53,7 @@
   font-family: var(--font-display, 'Space Grotesk', sans-serif);
   font-size: 1.15rem;
   font-weight: 700;
-  color: #F5F7F6;
+  color: #FFF5E3;
   margin: 0 0 18px;
   letter-spacing: -0.01em;
 }
@@ -73,7 +73,7 @@
   font-family: var(--font-body, 'Inter', sans-serif);
   font-size: 0.92rem;
   font-weight: 500;
-  color: #94A3A0;
+  color: #BDAA98;
   cursor: pointer;
   padding: 0;
   text-align: left;
@@ -81,7 +81,7 @@
 }
 
 .footer-nav-list button:hover {
-  color: #D92332;
+  color: #FF6A1C;
   transform: translateX(4px);
 }
 
@@ -100,7 +100,7 @@
   gap: 10px;
   font-family: var(--font-body, 'Inter', sans-serif);
   font-size: 0.88rem;
-  color: #94A3A0;
+  color: #BDAA98;
   line-height: 1.5;
 }
 
@@ -110,19 +110,19 @@
 }
 
 .footer-contact-list a {
-  color: #F5F7F6;
+  color: #FFF5E3;
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .footer-contact-list a:hover {
-  color: #D92332;
+  color: #FF6A1C;
 }
 
 .social-sub {
   font-family: var(--font-body, 'Inter', sans-serif);
   font-size: 0.85rem;
-  color: #94A3A0;
+  color: #BDAA98;
   line-height: 1.5;
   margin: 0 0 16px;
 }
@@ -136,7 +136,7 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: #101B16;
+  background: #26160E;
   border: 1px solid rgba(255, 255, 255, 0.10);
   display: flex;
   align-items: center;
@@ -148,15 +148,15 @@
 }
 
 .f-soc:hover {
-  background: #16241E;
-  border-color: rgba(217, 35, 50, 0.5);
+  background: #321D12;
+  border-color: rgba(255, 106, 28, 0.5);
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 16px rgba(163, 28, 27, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 16px rgba(217, 75, 19, 0.3);
 }
 
 .newsletter-box {
   display: flex;
-  background: #101B16;
+  background: #26160E;
   border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 12px;
   overflow: hidden;
@@ -168,17 +168,17 @@
   padding: 10px 14px;
   font-family: inherit;
   font-size: 0.82rem;
-  color: #F5F7F6;
+  color: #FFF5E3;
   outline: none;
   width: 100%;
 }
 
 .newsletter-box input::placeholder {
-  color: #6B7B76;
+  color: #907B69;
 }
 
 .newsletter-box button {
-  background: linear-gradient(135deg, #A31C1B 0%, #D92332 100%);
+  background: linear-gradient(135deg, #D94B13 0%, #FF6A1C 100%);
   border: none;
   color: #FFFFFF;
   font-family: var(--font-display, 'Space Grotesk', sans-serif);
@@ -190,7 +190,7 @@
 }
 
 .newsletter-box button:hover {
-  background: linear-gradient(135deg, #BF2022 0%, #E62A39 100%);
+  background: linear-gradient(135deg, #ED5715 0%, #FF812B 100%);
 }
 
 /* Bottom Horizontal Underline */
@@ -200,9 +200,9 @@
   background: linear-gradient(
     90deg, 
     transparent 0%, 
-    rgba(163, 28, 27, 0.45) 20%, 
+    rgba(217, 75, 19, 0.45) 20%,
     rgba(255, 255, 255, 0.12) 50%, 
-    rgba(163, 28, 27, 0.45) 80%, 
+    rgba(217, 75, 19, 0.45) 80%,
     transparent 100%
   );
   margin-bottom: 24px;
@@ -214,7 +214,7 @@
   justify-content: space-between;
   font-family: var(--font-body, 'Inter', sans-serif);
   font-size: 0.8rem;
-  color: #6B7B76;
+  color: #907B69;
   flex-wrap: wrap;
   gap: 12px;
 }
@@ -230,13 +230,13 @@
 }
 
 .legal-links a {
-  color: #94A3A0;
+  color: #BDAA98;
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .legal-links a:hover {
-  color: #D92332;
+  color: #FF6A1C;
 }
 
 @media (max-width: 960px) {

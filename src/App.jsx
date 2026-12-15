@@ -1,136 +1,76 @@
-import { useState, useEffect, useRef, useCallback, memo } from 'react';
-import IntroLoader from './components/IntroLoader';
-import LogoBackgroundAnimation from './components/LogoBackgroundAnimation';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
-import ToolsMarquee from './components/ToolsMarquee';
 import HeroAboutAgency from './components/HeroAboutAgency';
-import CoursesSection from './components/CoursesSection';
-import TrainersSection from './components/TrainersSection';
-import WhyChooseUs from './components/WhyChooseUs';
-import QuickContactStrip from './components/QuickContactStrip';
-import ChatWidget from './components/ChatWidget';
-import Footer from './components/Footer';
-import BrochureModal from './components/BrochureModal';
+import ScrollEffects from './components/ScrollEffects';
 import './App.css';
+import './corporate.css';
+import './mobile.css';
 
-/**
- * Intersection Observer hook — adds .is-visible class when element enters viewport
- */
-function useRevealOnScroll(ref) {
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('is-visible');
-          observer.unobserve(el);
-        }
-      },
-      { rootMargin: '0px 0px -40px 0px', threshold: 0.02 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref]);
-}
+const Footer = lazy(() => import('./components/Footer'));
+const LeadershipPage = lazy(() => import('./components/LeadershipSection').then(module => ({ default: module.LeadershipProfile })));
+const LegalPage = lazy(() => import('./components/LegalPage'));
+const AdmissionsDialog = lazy(() => import('./components/AdmissionsDialog'));
+const BrochureModal = lazy(() => import('./components/BrochureModal'));
+const HomeSections = lazy(() => import('./components/HomeSections'));
+const ChatWidget = lazy(() => import('./components/ChatWidget'));
 
-const RevealSection = memo(function RevealSection({ id, className = '', children }) {
-  const ref = useRef(null);
-  useRevealOnScroll(ref);
-  return (
-    <div ref={ref} id={id} className={`reveal-section ${className}`}>
-      {children}
-    </div>
-  );
-});
-
-export default function App() {
-  const [introComplete, setIntroComplete] = useState(false);
+export default function App({ introComplete }) {
   const [activeSection, setActiveSection] = useState('home');
-  const [globalBrochureOpen, setGlobalBrochureOpen] = useState(false);
+  const [brochureOpen, setBrochureOpen] = useState(false);
+  const [admissionsOpen, setAdmissionsOpen] = useState(false);
+  const [aboutPage, setAboutPage] = useState(() => window.location.hash === '#about-us');
+  const legalPage = ['/privacy', '/terms'].includes(window.location.pathname) ? window.location.pathname.slice(1) : null;
 
-  const scrollToSection = useCallback((sectionId) => {
-    setActiveSection(sectionId);
-    if (sectionId === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  useEffect(() => {
+    if (legalPage || aboutPage || introComplete) return;
+    const timer = window.setTimeout(() => {
+      import('./components/HomeSections').catch(() => {});
+    }, 2700);
+    return () => window.clearTimeout(timer);
+  }, [legalPage, aboutPage, introComplete]);
+
+  useEffect(() => {
+    const sync = () => setAboutPage(window.location.hash === '#about-us');
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+  useEffect(() => {
+    if (aboutPage) window.scrollTo(0, 0);
+  }, [aboutPage]);
+
+  const navigate = (id) => {
+    if (legalPage) {
+      window.location.href = id === 'about' ? '/#about-us' : '/#' + id;
       return;
     }
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (id === 'contact') { setAdmissionsOpen(true); return; }
+    if (id === 'about') { setActiveSection('about'); window.location.hash = 'about-us'; return; }
+    if (aboutPage) {
+      window.location.hash = id === 'home' ? 'home' : id;
+      setActiveSection(id);
+      window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 0);
+      return;
     }
-  }, []);
+    setActiveSection(id);
+    const target = document.getElementById(id);
+    target?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
 
   return (
-    <>
-      {/* 1. Opening Animated Intro Sequence with the User's Logo */}
-      {!introComplete && (
-        <IntroLoader onComplete={() => setIntroComplete(true)} />
-      )}
-
-      {/* 2. Main Site Shell */}
-      <div
-        className="app-shell"
-        id="home"
-        style={{
-          opacity: introComplete ? 1 : 0,
-          transition: 'opacity 0.5s ease 0.1s'
-        }}
-      >
-        {/* Animated Background Logo Watermark & Cyber Glow */}
-        <LogoBackgroundAnimation />
-
-        {/* Sticky Header Navbar */}
-        <Navbar
-          activeSection={activeSection}
-          onNavigate={scrollToSection}
-        />
-
-        {/* Tools Display Scroll */}
-        <ToolsMarquee isAppReady={introComplete} />
-
-        {/* Hero + About Agency */}
-        <RevealSection id="about">
-          <HeroAboutAgency
-            onExploreCoursesClick={() => scrollToSection('courses')}
-            onBrochureClick={() => setGlobalBrochureOpen(true)}
-          />
-        </RevealSection>
-
-        {/* 5 Flagship Courses */}
-        <RevealSection id="courses">
-          <CoursesSection />
-        </RevealSection>
-
-        {/* Corporate Trainers */}
-        <RevealSection id="trainers">
-          <TrainersSection />
-        </RevealSection>
-
-        {/* Why QuickEd + Motivational Speech */}
-        <RevealSection id="why-us">
-          <WhyChooseUs />
-        </RevealSection>
-
-        {/* Contact Trio Strip */}
-        <RevealSection id="contact">
-          <QuickContactStrip />
-        </RevealSection>
-
-        {/* Footer */}
-        <Footer onNavigate={scrollToSection} />
-
-        {/* Global Brochure Modal */}
-        <BrochureModal
-          isOpen={globalBrochureOpen}
-          onClose={() => setGlobalBrochureOpen(false)}
-          courseTitle="Quick Ed Solutions All Flagship Programs"
-        />
-            </div>
-
-      {/* Floating Quick Ed Assistant - shown after intro completes */}
-      {introComplete && <ChatWidget />}
-
-    </>
+    <div className="app-shell" id="home">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Navbar activeSection={activeSection} onNavigate={navigate} />
+      <ScrollEffects />
+      <main id="main-content">
+        {legalPage ? <Suspense fallback={null}><LegalPage page={legalPage} /></Suspense> : aboutPage ? <section className="about-leadership-page"><div className="corp-container"><header className="corp-section-head"><h1>About Us</h1><p>Quick Ed Solutions leadership and operations.</p></header><Suspense fallback={null}><LeadershipPage detailed /></Suspense></div></section> : <>
+        <HeroAboutAgency onExploreCoursesClick={() => navigate('courses')} onTalkClick={() => navigate('contact')} />
+        {introComplete && <Suspense fallback={null}><HomeSections onContact={() => navigate('contact')} /></Suspense>}
+        </>}
+      </main>
+      {introComplete && <Suspense fallback={null}><Footer onNavigate={navigate} onBrochure={() => setBrochureOpen(true)} /></Suspense>}
+      {brochureOpen && <Suspense fallback={null}><BrochureModal isOpen={brochureOpen} onClose={() => setBrochureOpen(false)} courseTitle="Quick Ed Solutions All Flagship Programs" /></Suspense>}
+      {admissionsOpen && <Suspense fallback={null}><AdmissionsDialog isOpen={admissionsOpen} onClose={() => setAdmissionsOpen(false)} /></Suspense>}
+      {introComplete && <Suspense fallback={null}><ChatWidget /></Suspense>}
+    </div>
   );
 }

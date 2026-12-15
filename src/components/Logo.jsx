@@ -32,9 +32,8 @@ export default function Logo({ size = 'default', showSubtitle = true }) {
           height: `${imgDimension}px`,
           borderRadius: '10px',
           overflow: 'hidden',
-          border: '1.5px solid rgba(163, 28, 27, 0.45)',
-          boxShadow: '0 0 16px rgba(163, 28, 27, 0.25), 0 4px 12px rgba(0, 0, 0, 0.6)',
-          background: '#0B1712',
+          border: '1px solid rgba(252, 197, 59, 0.3)',
+          background: 'var(--brand-black)',
           flexShrink: 0,
           transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease'
         }}
@@ -70,7 +69,7 @@ export default function Logo({ size = 'default', showSubtitle = true }) {
             style={{ 
               fontSize: isSmall ? '1.15rem' : '1.38rem', 
               fontWeight: 700, 
-              color: '#F5F7F6',
+              color: 'var(--cream)',
               letterSpacing: '-0.025em',
               fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)"
             }}
@@ -81,7 +80,7 @@ export default function Logo({ size = 'default', showSubtitle = true }) {
             style={{ 
               fontSize: isSmall ? '1.15rem' : '1.38rem', 
               fontWeight: 700, 
-              color: '#D92332',
+              color: 'var(--brand-orange)',
               letterSpacing: '-0.025em',
               fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)"
             }}
@@ -97,7 +96,7 @@ export default function Logo({ size = 'default', showSubtitle = true }) {
               style={{ 
                 fontSize: isSmall ? '0.6rem' : '0.66rem', 
                 fontWeight: 700, 
-                color: '#D92332',
+                color: 'var(--brand-gold)',
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 fontFamily: "var(--font-mono, 'Space Grotesk', monospace)"

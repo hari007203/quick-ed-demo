@@ -1,20 +1,59 @@
-import { useEffect, useState } from 'react';
-import { FaBrain, FaJava, FaPython, FaShieldHalved, FaVial } from 'react-icons/fa6';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import './CoursesSection.css';
+import useDialogFocus from './useDialogFocus';
+import javaLogo from '../assets/technology-logos/java.svg';
+import pythonLogo from '../assets/technology-logos/python.svg';
+import reactLogo from '../assets/technology-logos/react.svg';
+import openaiLogo from '../assets/technology-logos/openai.svg';
+import langchainLogo from '../assets/technology-logos/langchain.svg';
+import kaliLogo from '../assets/technology-logos/kali.svg';
+import wiresharkLogo from '../assets/technology-logos/wireshark.svg';
+import playwrightLogo from '../assets/technology-logos/playwright.svg';
+import seleniumLogo from '../assets/technology-logos/selenium.svg';
 
 export default function CoursesSection() {
-  const [activeCourseIndex, setActiveCourseIndex] = useState(0);
-  const [activeCourseModal, setActiveCourseModal] = useState(null);
+  const gridRef = useRef(null);
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      grid.classList.add('courses-revealed');
+      observer.disconnect();
+    }, { threshold: 0.08 });
+    observer.observe(grid);
+    return () => { observer.disconnect(); grid.classList.remove('courses-revealed'); };
+  }, []);
 
-  const courses = [
+  const moveSpotlight = (event) => {
+    if (event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+  };
+  const resetSpotlight = (event) => {
+    event.currentTarget.style.removeProperty('--spot-x');
+    event.currentTarget.style.removeProperty('--spot-y');
+  };
+  const [activeCourseModal, setActiveCourseModal] = useState(null);
+  const closeCourseModal = () => {
+    setActiveCourseModal(null);
+    if (window.location.hash.startsWith('#course-')) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#courses`);
+    }
+  };
+  const dialogRef = useDialogFocus(Boolean(activeCourseModal), closeCourseModal);
+
+  const courses = useMemo(() => [
     {
       id: 'java-fullstack',
       category: 'fullstack',
       title: 'Java Full Stack Development',
       badge: 'Bestseller',
-      accentColor: '#A31C1B',
-      accentRgb: '163, 28, 27',
-      accentGradient: 'linear-gradient(135deg, #A31C1B 0%, #C02725 100%)',
+      accentColor: '#D94B13',
+      accentRgb: '217, 75, 19',
+      accentGradient: 'linear-gradient(135deg, #D94B13 0%, #F05A16 100%)',
       tagline: 'Enterprise-grade Java backend paired with high-performance React frontend.',
       duration: '16 Weeks',
       projects: '8 Enterprise Projects',
@@ -32,9 +71,9 @@ export default function CoursesSection() {
       category: 'fullstack',
       title: 'Python Full Stack Development',
       badge: 'High Demand',
-      accentColor: '#06B6D4',
-      accentRgb: '6, 182, 212',
-      accentGradient: 'linear-gradient(135deg, #06B6D4 0%, #0284C7 100%)',
+      accentColor: '#FFB52B',
+      accentRgb: '255, 181, 43',
+      accentGradient: 'linear-gradient(135deg, #FFB52B 0%, #DF8515 100%)',
       tagline: 'Build ultra-fast modern web applications and scalable data backends.',
       duration: '14 Weeks',
       projects: '6+ Production Apps',
@@ -52,9 +91,9 @@ export default function CoursesSection() {
       category: 'ai',
       title: 'GenAI & Large Language Models',
       badge: 'Trending #1',
-      accentColor: '#8B5CF6',
-      accentRgb: '139, 92, 246',
-      accentGradient: 'linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%)',
+      accentColor: '#FFC52F',
+      accentRgb: '255, 197, 47',
+      accentGradient: 'linear-gradient(135deg, #FFC52F 0%, #E49A19 100%)',
       tagline: 'Master Generative AI, Retrieval Augmented Generation (RAG), and Autonomous Agents.',
       duration: '10 Weeks',
       projects: '5 Production AI Deployments',
@@ -70,16 +109,17 @@ export default function CoursesSection() {
     {
       id: 'cybersecurity',
       category: 'security',
-      title: 'Cybersecurity & Ethical Hacking',
+      title: 'Cybersecurity & Networking',
       badge: 'Career Accelerator',
-      accentColor: '#10B981',
-      accentRgb: '16, 185, 129',
-      accentGradient: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+      accentColor: '#E99928',
+      accentRgb: '233, 153, 40',
+      accentGradient: 'linear-gradient(135deg, #E99928 0%, #C87517 100%)',
       tagline: 'Protect digital assets, analyze live threats, and master offensive security techniques.',
       duration: '12 Weeks',
       projects: '12 Hands-on Virtual Labs',
       level: 'Beginner to Advanced',
-      skills: ['Ethical Hacking, Network Security, TCP/IP, Routing & Switching, Linux, SOC Operations & SIEM Tools'],
+      skills: ['Ethical Hacking', 'Network Security', 'TCP/IP', 'Routing & Switching', 'Linux', 'Kali Linux', 'Penetration Testing', 'SIEM Tools'],
+      skillsLabel: 'Cybersecurity & Ethical Hacking Skills:',
       highlights: [
         'Real-world offensive penetration testing in isolated cyber ranges',
         'Vulnerability assessment & exploit development basics',
@@ -92,9 +132,9 @@ export default function CoursesSection() {
       category: 'testing',
       title: 'Software Testing & QA Automation',
       badge: 'Job Ready',
-      accentColor: '#F43F5E',
-      accentRgb: '244, 63, 94',
-      accentGradient: 'linear-gradient(135deg, #F43F5E 0%, #E11D48 100%)',
+      accentColor: '#FF7043',
+      accentRgb: '255, 112, 67',
+      accentGradient: 'linear-gradient(135deg, #FF7043 0%, #E94A23 100%)',
       tagline: 'Master automation frameworks with Playwright, Selenium, and CI/CD test pipelines.',
       duration: '10 Weeks',
       projects: '4 Real Automation Suites',
@@ -107,172 +147,68 @@ export default function CoursesSection() {
         'Continuous Testing integration inside Jenkins CI/CD pipelines'
       ]
     }
-  ];
+  ], []);
 
-  const currentCourse = courses[activeCourseIndex];
+  useEffect(() => {
+    const openLinkedCourse = () => {
+      const course = courses.find(item => window.location.hash === `#course-${item.id}`);
+      if (course) setActiveCourseModal(course);
+    };
+    openLinkedCourse();
+    window.addEventListener('hashchange', openLinkedCourse);
+    return () => window.removeEventListener('hashchange', openLinkedCourse);
+  }, [courses]);
+
   const courseSymbols = {
-    'java-fullstack': <FaJava aria-hidden="true" />,
-    'python-fullstack': <FaPython aria-hidden="true" />,
-    genai: <FaBrain aria-hidden="true" />,
-    cybersecurity: <FaShieldHalved aria-hidden="true" />,
-    'software-testing': <FaVial aria-hidden="true" />,
-  };
-
-  useEffect(() => {
-    if (activeCourseModal) return undefined;
-
-    const intervalId = window.setInterval(() => {
-      setActiveCourseIndex((index) => (index + 1) % courses.length);
-    }, 5000);
-
-    return () => window.clearInterval(intervalId);
-  }, [activeCourseModal, courses.length]);
-
-  useEffect(() => {
-    if (!activeCourseModal) return undefined;
-
-    const previousOverflow = document.body.style.overflow;
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setActiveCourseModal(null);
-    };
-
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [activeCourseModal]);
-
-  const navigateCourse = (direction) => {
-    setActiveCourseIndex((index) => (index + direction + courses.length) % courses.length);
+    'java-fullstack': [javaLogo, reactLogo],
+    'python-fullstack': [pythonLogo],
+    genai: [openaiLogo, langchainLogo],
+    cybersecurity: [kaliLogo, wiresharkLogo],
+    'software-testing': [playwrightLogo, seleniumLogo],
   };
 
   return (
-    <section className="courses-section-wrapper" id="courses">
-      <div className="qe-course-carousel">
-        <header className="qe-course-intro">
-          <span className="qe-course-eyebrow">Learn · Build · Grow</span>
-          <h2>Build your <span>future.</span></h2>
+    <section className="corporate-section course-grid-section" id="courses">
+      <div className="corp-container">
+        <header className="corp-section-head">
+          <span className="corp-eyebrow">Flagship programs</span>
+          <h2>Explore our courses</h2>
           <p>Explore practical courses designed to turn your ambition into real-world skills.</p>
-          <span className="qe-course-intro-line" aria-hidden="true" />
-          <span className="qe-course-caption">Your journey starts here</span>
         </header>
-
-        <div className="qe-course-stage">
-          <article
-            key={currentCourse.id}
-            className="qe-course-card"
-            style={{ '--course-accent': currentCourse.accentColor }}
-          >
-            <div className="qe-course-card-top">
-              <span className="qe-course-number">Course / {String(activeCourseIndex + 1).padStart(2, '0')}</span>
-              <div className="qe-course-visual" aria-hidden="true">
-                <span className="qe-course-symbol">{courseSymbols[currentCourse.id]}</span>
-                <span className="qe-course-orbit qe-orbit-one" />
-                <span className="qe-course-orbit qe-orbit-two" />
+        <div className="corp-course-grid" ref={gridRef}>
+          {courses.map((course, index) => (
+            <div className="course-reveal-slot" key={course.id} style={{ '--reveal-delay': `${index * 130}ms` }}>
+            <article className="corp-card course-grid-card" id={`course-${course.id}`} onPointerMove={moveSpotlight} onPointerLeave={resetSpotlight} onPointerCancel={resetSpotlight}>
+              <div className="course-logo-group" aria-hidden="true">
+                {courseSymbols[course.id].map(logo => <img key={logo} src={logo} alt="" width="40" height="40" />)}
               </div>
+              <span className="corp-eyebrow">{course.level}</span>
+              <h3>{course.title}</h3>
+              <p>{course.tagline}</p>
+              <span className="corp-course-projects">{course.projects}</span>
+              <button className="corp-link" type="button" onClick={() => setActiveCourseModal(course)} aria-label={`View syllabus for ${course.title}`}>
+                View syllabus <span aria-hidden="true">→</span>
+              </button>
+            </article>
             </div>
-
-            <div className="qe-course-content">
-              <span className="qe-course-featured">Featured program · {currentCourse.badge}</span>
-              <h3>{currentCourse.title}</h3>
-              <p className="qe-course-subtitle">{currentCourse.projects}</p>
-              <p className="qe-course-description">{currentCourse.tagline}</p>
-              <div className="qe-course-skills-block">
-                <span className="qe-course-skills-label">Core Technical Expertise:</span>
-                <div className="qe-course-skills">
-                  {currentCourse.skills.map((skill) => (
-                    <span className="qe-course-skill" key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="qe-course-card-bottom">
-              <div className="qe-course-info">
-                <span>Level</span>
-                <strong>{currentCourse.level}</strong>
-              </div>
-            </div>
-          </article>
-
-          <nav className="qe-course-controls" aria-label="Course carousel navigation">
-            <button
-              type="button"
-              className="qe-course-arrow"
-              onClick={() => navigateCourse(-1)}
-              aria-label="Previous course"
-            >
-              ←
-            </button>
-            <div className="qe-course-indicators" role="group" aria-label="Choose a course">
-              {courses.map((course, index) => (
-                <button
-                  key={course.id}
-                  type="button"
-                  className={`qe-course-indicator ${index === activeCourseIndex ? 'is-active' : ''}`}
-                  onClick={() => setActiveCourseIndex(index)}
-                  aria-label={`Show course ${index + 1}: ${course.title}`}
-                  aria-current={index === activeCourseIndex ? 'true' : undefined}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              className="qe-course-arrow"
-              onClick={() => navigateCourse(1)}
-              aria-label="Next course"
-            >
-              →
-            </button>
-          </nav>
-          <p className="qe-course-autoplay-note">Auto exploring · Every 5 seconds</p>
+          ))}
         </div>
       </div>
-
-      {/* Syllabus Modal */}
       {activeCourseModal && (
-        <div className="syllabus-overlay" onClick={() => setActiveCourseModal(null)}>
-          <div
-            className="syllabus-content"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="course-syllabus-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="modal-top" style={{ borderTop: `4px solid ${activeCourseModal.accentColor}` }}>
-              <div>
-                <span className="modal-tag" style={{ color: activeCourseModal.accentColor }}>Curriculum Overview</span>
-                <h3 className="modal-heading" id="course-syllabus-title">{activeCourseModal.title}</h3>
-              </div>
-              <button type="button" className="close-x" onClick={() => setActiveCourseModal(null)} aria-label="Close course syllabus">✕</button>
+        <div className="syllabus-overlay" onClick={closeCourseModal}>
+          <div ref={dialogRef} tabIndex={-1} className="syllabus-content" role="dialog" aria-modal="true" aria-labelledby="course-syllabus-title" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-top">
+              <div><span className="modal-tag">Curriculum overview</span><h3 className="modal-heading" id="course-syllabus-title">{activeCourseModal.title}</h3></div>
+              <button type="button" className="close-x" onClick={closeCourseModal} aria-label="Close course syllabus">✕</button>
             </div>
-
             <div className="modal-scrollable">
               <p className="modal-description">{activeCourseModal.tagline}</p>
-
-              <h4 className="block-title">Key Architectural Highlights</h4>
-              <ul className="highlights-listing">
-                {activeCourseModal.highlights.map((h, i) => (
-                  <li key={i}>
-                    <span className="bullet-point" style={{ background: activeCourseModal.accentColor }} />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <h4 className="block-title">Technologies Mastered</h4>
-              <div className="tech-badge-cloud">
-                {activeCourseModal.skills.map((s, i) => (
-                  <span key={i} className="tech-chip">
-                    {s}
-                  </span>
-                ))}
-              </div>
+              <p>{activeCourseModal.projects} · {activeCourseModal.level}</p>
+              <h4 className="block-title">Key highlights</h4>
+              <ul className="highlights-listing">{activeCourseModal.highlights.map((h) => <li key={h}><span className="bullet-point" />{h}</li>)}</ul>
+              <h4 className="block-title">{activeCourseModal.skillsLabel || 'Core Technical Expertise'}</h4>
+              <div className="tech-badge-cloud">{activeCourseModal.skills.map((skill) => <span key={skill} className="tech-chip">{skill}</span>)}</div>
             </div>
-
           </div>
         </div>
       )}

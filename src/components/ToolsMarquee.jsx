@@ -1,72 +1,90 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import java from '../assets/technology-logos/java.svg';
+import python from '../assets/technology-logos/python.svg';
+import react from '../assets/technology-logos/react.svg';
+import openai from '../assets/technology-logos/openai.svg';
+import langchain from '../assets/technology-logos/langchain.svg';
+import kali from '../assets/technology-logos/kali.svg';
+import wireshark from '../assets/technology-logos/wireshark.svg';
+import playwright from '../assets/technology-logos/playwright.svg';
+import selenium from '../assets/technology-logos/selenium.svg';
+import mysql from '../assets/technology-logos/mysql.svg';
+import oracle from '../assets/technology-logos/oracle.svg';
 import './ToolsMarquee.css';
 
-export default function ToolsMarquee({ isAppReady = true }) {
-  const [isMarqueeActive, setIsMarqueeActive] = useState(false);
-  const [isInView, setIsInView] = useState(true);
-  const sectionRef = useRef(null);
+const tools = [
+  { name: 'Java 21', logos: [java], tag: 'Backend' },
+  { name: 'Python', logos: [python], tag: 'AI & Backend' },
+  { name: 'React.js', logos: [react], tag: 'Frontend' },
+  { name: 'OpenAI & LLMs', logos: [openai], tag: 'GenAI' },
+  { name: 'LangChain', logos: [langchain], tag: 'AI Agents' },
+  { name: 'Kali Linux', logos: [kali], tag: 'Security' },
+  { name: 'Wireshark', logos: [wireshark], tag: 'Cyber' },
+  { name: 'Playwright', logos: [playwright], tag: 'Testing' },
+  { name: 'Selenium', logos: [selenium], tag: 'Automation' },
+  { name: 'MySQL & Oracle', logos: [mysql, oracle], tag: 'Database' },
+];
 
-  useEffect(() => {
-    if (isAppReady) {
-      const timer = setTimeout(() => {
-        setIsMarqueeActive(true);
-      }, 60);
-      return () => clearTimeout(timer);
-    }
-  }, [isAppReady]);
+function TechnologyCard({ tool, index }) {
+  const reset = (event) => {
+    const card = event.currentTarget;
+    ['--tilt-x', '--tilt-y', '--pointer-x', '--pointer-y'].forEach(key => card.style.removeProperty(key));
+    card.classList.remove('is-magnetic');
+  };
+  const move = (event) => {
+    if (event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    card.style.setProperty('--tilt-x', `${(0.5 - y) * 13}deg`);
+    card.style.setProperty('--tilt-y', `${(x - 0.5) * 13}deg`);
+    card.style.setProperty('--pointer-x', `${x * 100}%`);
+    card.style.setProperty('--pointer-y', `${y * 100}%`);
+    card.classList.add('is-magnetic');
+  };
+  return (
+    <div className="tech-cell" style={{ '--item-delay': `${index * 140}ms` }}>
+      <svg className="tech-wire tech-wire-right" viewBox="0 0 24 8" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M0 4 H24" /><circle cx="12" cy="4" r="2.5" />
+      </svg>
+      <svg className="tech-wire tech-wire-down" viewBox="0 0 8 24" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M4 0 V24" /><circle cx="4" cy="12" r="2.5" />
+      </svg>
+      <div className="tech-card" tabIndex={0} onPointerMove={move} onPointerLeave={reset} onPointerCancel={reset}>
+        <div className="tech-logo" aria-hidden="true">
+          {tool.logos.map(logo => <img key={logo} src={logo} alt="" width="48" height="48" />)}
+        </div>
+        <div className="tech-info"><strong>{tool.name}</strong><span>{tool.tag}</span></div>
+      </div>
+    </div>
+  );
+}
 
-  // Pause horizontal marquee when scrolled out of view to save mobile GPU cycles
+export default function ToolsMarquee() {
+  const gridRef = useRef(null);
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting);
-      },
-      { threshold: 0 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const grid = gridRef.current;
+    if (!grid || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      grid.classList.add('is-visible');
+      observer.disconnect();
+    }, { threshold: 0.08 });
+    grid.classList.add('is-armed');
+    observer.observe(grid);
+    return () => {
+      observer.disconnect();
+      grid.classList.remove('is-armed', 'is-visible');
+    };
   }, []);
 
-  const tools = [
-    { name: 'Java 21', icon: '☕', tag: 'Backend' },
-    { name: 'Python', icon: '🐍', tag: 'AI & Backend' },
-    { name: 'React.js', icon: '⚛️', tag: 'Frontend' },
-    { name: 'OpenAI & LLMs', icon: '🧠', tag: 'GenAI' },
-    { name: 'LangChain', icon: '🦜', tag: 'AI Agents' },
-    { name: 'Kali Linux', icon: '🛡️', tag: 'Security' },
-    { name: 'Wireshark', icon: '🦈', tag: 'Cyber' },
-    { name: 'Playwright', icon: '🎭', tag: 'Testing' },
-    { name: 'Selenium', icon: '🧪', tag: 'Automation' },
-    { name: 'MYSQL,Oracle', icon: '🐘', tag: 'Database' },
-  ];
-
-  // Repeat for continuous infinite scroll
-  const marqueeList = [...tools, ...tools];
-
   return (
-    <section className="tools-marquee-section" id="tools" ref={sectionRef}>
-      <div className="marquee-label-row">
-        <span className="marquee-badge">Enterprise Stacks Mastered</span>
-        <h4 className="marquee-title">Industry Tools & Frameworks You Will Command</h4>
-      </div>
-
-      <div className="marquee-track-container">
-        {/* Gradient edge fades */}
-        <div className="edge-fade left" />
-        <div className="edge-fade right" />
-
-        <div className={`marquee-track ${isMarqueeActive ? 'is-animated' : ''} ${!isInView ? 'is-paused' : ''}`}>
-          {marqueeList.map((tool, idx) => (
-            <div key={idx} className="tool-pill-card">
-              <span className="tool-icon">{tool.icon}</span>
-              <div className="tool-info">
-                <span className="tool-name">{tool.name}</span>
-                <span className="tool-tag">{tool.tag}</span>
-              </div>
-            </div>
-          ))}
+    <section className="corporate-section tech-section" id="tools">
+      <div className="corp-container">
+        <header className="corp-section-head"><h2>Technologies &amp; frameworks</h2><p>Tools used across our practical programs.</p></header>
+        <div className="tech-grid" ref={gridRef}>
+          {tools.map((tool, index) => <TechnologyCard key={tool.name} tool={tool} index={index} />)}
         </div>
       </div>
     </section>

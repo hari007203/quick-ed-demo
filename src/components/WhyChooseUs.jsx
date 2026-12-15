@@ -1,73 +1,62 @@
+import { useEffect, useRef } from 'react';
+import { FiCode, FiUsers, FiCheck } from 'react-icons/fi';
 import './WhyChooseUs.css';
+import { ScrollDecoration } from './ScrollEffects';
 
+const features = [
+  {
+    title: 'Real-World Engineering Projects',
+    icon: FiCode,
+    benefits: ['Application development', 'Practical problem-solving', 'Project-based learning'],
+  },
+  {
+    title: 'Personalized Expert Mentorship',
+    icon: FiUsers,
+    benefits: ['Technical guidance', 'Professional development', 'Constructive feedback'],
+  },
+];
 
 export default function WhyChooseUs() {
-  const pillars = [
-    {
-      icon: '💻',
-      title: 'Production-Grade GitHub Repos',
-      desc: 'No toy projects. You will architect, containerize, and deploy distributed microservices, LLM pipelines, and automated test frameworks.',
-      accent: '#A31C1B'
-    },
-    {
-      icon: '👥',
-      title: '1-on-1 Senior Architect Mentorship',
-      desc: 'Weekly code reviews and live debugging sessions with corporate leads who review your pull requests just like in top engineering teams.',
-      accent: '#A31C1B'
-    }
-  ];
+  const sectionRef = useRef(null);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { section.classList.add('why-revealed'); observer.disconnect(); }
+    }, { threshold: 0.08 });
+    observer.observe(section);
+    return () => { observer.disconnect(); section.classList.remove('why-revealed'); };
+  }, []);
 
   return (
-    <section className="why-choose-section" id="why-us">
+    <section className="why-choose-section institutional-why" id="why-us" ref={sectionRef}>
+      <ScrollDecoration />
       <div className="why-choose-container">
-        {/* Section Header (Unchanged) */}
-        <div className="why-header">
-          <span className="why-pill">Why Quick Ed Solutions</span>
-          <h2 className="why-title">
-            Engineered for <span className="why-gradient">Career Dominance</span>
-          </h2>
-          <p className="why-sub">
-            Traditional colleges teach yesterday's theory. Quick Ed Solutions equips you with today's production engineering skills.
-          </p>
-        </div>
-
-        {/* Pillars Grid (Unchanged) */}
-        <div className="pillars-grid">
-          {pillars.map((pillar, idx) => (
-            <div 
-              key={idx} 
-              className="pillar-card"
-              style={{ '--pillar-accent': pillar.accent }}
-            >
-              <div className="pillar-icon-box">
-                <span>{pillar.icon}</span>
-              </div>
-              <h3 className="pillar-title">{pillar.title}</h3>
-              <p className="pillar-desc">{pillar.desc}</p>
-            </div>
+        <header className="why-header">
+          <span className="why-kicker">Why Quick Ed Solutions</span>
+          <h2>Built for Real-World Success.</h2>
+          <p>Bridge the gap between theoretical knowledge and practical industry skills.</p>
+        </header>
+        <div className="why-feature-grid">
+          {features.map(({ title, icon: Icon, benefits }) => (
+            <article className="why-feature" key={title}>
+              <div className="why-feature-icon"><Icon aria-hidden="true" /></div>
+              <h3>{title}</h3>
+              <ul>{benefits.map((benefit, index) => (
+                <li key={benefit} style={{ '--benefit-index': index }}><FiCheck aria-hidden="true" />{benefit}</li>
+              ))}</ul>
+            </article>
           ))}
         </div>
-
-        {/* MOTIVATIONAL SPEECH CARD — 40% TEXT / 60% IMAGE LAYOUT */}
-        <div className="motivational-speech-card">
-          
-          {/* Left Column: Speech Content (40%) */}
-          <div className="speech-left-col">
-            <div className="speech-quote-badge">
-              <span>🎙️ FOUNDER'S MOTIVATIONAL SPEECH</span>
-            </div>
-            <h3 className="speech-heading">
-              "Stop Consuming Tutorials. Start Engineering Real Systems."
-            </h3>
-            <blockquote className="speech-quote">
-              "The tech industry doesn't pay you for how many certificates you save on LinkedIn. 
-              The industry pays you for the systems you can build, the bugs you can solve under pressure, 
-              and the ownership you bring to the team. At Quick Ed Solutions, our motto is simple: 
-              <strong> LEARN. BUILD. SUCCEED.</strong>"
-            </blockquote>
+        <aside className="why-philosophy">
+          <div className="why-quote-icon" aria-hidden="true">“</div>
+          <div className="why-quote-content">
+            <h3>Our Learning Philosophy</h3>
+            <p className="why-quote-line">“Learn with purpose. Build with confidence. Succeed with expertise.”</p>
+            <p className="why-quote-description">We believe education should go beyond tutorials and help learners develop the confidence to solve meaningful, real-world problems.</p>
+            <div className="why-quote-signature">Quick Ed Solutions</div>
           </div>
-        </div>
-
+        </aside>
       </div>
     </section>
   );

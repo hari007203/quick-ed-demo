@@ -1,18 +1,19 @@
-import './HelpModal.css';
+import useDialogFocus from './useDialogFocus';
 
 export default function HelpModal({ isOpen, onClose }) {
+  const dialogRef = useDialogFocus(isOpen, onClose);
   if (!isOpen) return null;
 
   return (
     <div className="help-modal-overlay" onClick={onClose}>
-      <div className="help-modal-box" onClick={(e) => e.stopPropagation()}>
+      <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="help-dialog-title" className="help-modal-box" onClick={(e) => e.stopPropagation()}>
         {/* Glow Header */}
         <div className="help-modal-header">
           <div className="help-header-text">
             <span className="help-tag">Instant Student Support</span>
-            <h3 className="help-title">How can we help you today?</h3>
+            <h3 className="help-title" id="help-dialog-title">How can we help you today?</h3>
           </div>
-          <button type="button" className="help-close-btn" onClick={onClose}>✕</button>
+          <button type="button" className="help-close-btn" onClick={onClose} aria-label="Close help">✕</button>
         </div>
 
         <p className="help-desc">
@@ -38,7 +39,6 @@ export default function HelpModal({ isOpen, onClose }) {
             <div className="channel-info">
               <span className="channel-label">Admissions Email Support</span>
               <strong className="channel-val">quickedsolutions@gmail.com</strong>
-              <span className="channel-status">⚡ Guaranteed reply within 15 minutes</span>
             </div>
             <span className="channel-action-arrow">Send Mail →</span>
           </a>

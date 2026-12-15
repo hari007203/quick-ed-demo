@@ -1,0 +1,37 @@
+.cinematic-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--brand-black);
+  opacity: var(--intro-opacity, 1);
+}
+.cinematic-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cinematic-logo {
+  display: block;
+  width: min(72vw, 70vh, 520px);
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  opacity: var(--logo-opacity, 0);
+  pointer-events: none;
+}
+.cinematic-skip {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  padding: 10px 16px;
+  color: var(--ivory);
+  background: var(--brand-black);
+  border: 1px solid var(--dark-line);
+  border-radius: var(--radius-button);
+  font: 600 1rem var(--font-body);
+  cursor: pointer;
+}
+.cinematic-skip:hover, .cinematic-skip:focus-visible { border-color: var(--brand-gold); outline-color: var(--brand-gold); }
+@media (prefers-reduced-motion: reduce) { .cinematic-intro { display: none; } }
+.intro-waiting *, .intro-waiting *::before, .intro-waiting *::after {
+  animation-play-state: paused !important;
+}

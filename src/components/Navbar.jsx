@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Logo from './Logo';
 import HelpModal from './HelpModal';
 import './Navbar.css';
@@ -9,9 +9,29 @@ export default function Navbar({ activeSection = 'home', onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [helpModalOpen, setHelpModalOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const mobileToggleRef = useRef(null);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        mobileToggleRef.current?.focus();
+      }
+    };
+    const desktop = window.matchMedia('(min-width: 921px)');
+    const closeOnDesktop = () => { if (desktop.matches) setMobileMenuOpen(false); };
+    window.addEventListener('keydown', closeOnEscape);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
+  }, [mobileMenuOpen]);
 
   const handleLinkClick = (tabKey) => {
     if (tabKey === 'help') {
+      setMobileMenuOpen(false);
       setHelpModalOpen(true);
       return;
     }
@@ -27,27 +47,27 @@ export default function Navbar({ activeSection = 'home', onNavigate }) {
     { key: 'home', label: 'Home' },
     { key: 'courses', label: 'Courses', hasDropdown: true },
     { key: 'help', label: 'Help', isHelp: true },
-    { key: 'about', label: 'About Agency' },
+    { key: 'about', label: 'About Us' },
     { key: 'trainers', label: 'Trainers' },
     { key: 'contact', label: 'Contact' },
   ];
 
   const courseMenuItems = [
-    { name: 'Python Full Stack', desc: 'Django, FastAPI & REST APIs', color: '#06B6D4' },
-    { name: 'Java Full Stack', desc: 'Spring Boot 3, Microservices & React', color: '#DC2626' },
-    { name: 'Cybersecurity', desc: 'Ethical Hacking, SOC, PenTesting & Defense', color: '#10B981' },
-    { name: 'GenAI & LLMs', desc: 'LangChain, RAG Pipelines & Autonomous Agents', color: '#8B5CF6' },
-    { name: 'Software Testing', desc: 'Playwright, Selenium & QA Automation', color: '#F43F5E' },
+    { name: 'Python Full Stack', desc: 'Django, FastAPI & REST APIs', color: '#FFB52B' },
+    { name: 'Java Full Stack', desc: 'Spring Boot 3, Microservices & React', color: '#E95617' },
+    { name: 'Cybersecurity', desc: 'Ethical Hacking, SOC, PenTesting & Defense', color: '#E99928' },
+    { name: 'GenAI & LLMs', desc: 'LangChain, RAG Pipelines & Autonomous Agents', color: '#FFC52F' },
+    { name: 'Software Testing', desc: 'Playwright, Selenium & QA Automation', color: '#FF7043' },
   ];
 
   return (
     <>
-      <nav className="qed-navbar">
+      <nav className="qed-navbar" aria-label="Main navigation">
         <div className="qed-navbar-content">
           {/* 1. Logo */}
-          <div className="qed-logo-wrapper" onClick={() => handleLinkClick('home')}>
+          <button type="button" className="qed-logo-wrapper" onClick={() => handleLinkClick('home')} aria-label="Quick Ed Solutions — Learn. Build. Succeed. Home">
             <Logo />
-          </div>
+          </button>
 
           {/* 2. Menu Links */}
           <ul className="qed-menu">
@@ -61,15 +81,19 @@ export default function Navbar({ activeSection = 'home', onNavigate }) {
                     className="qed-menu-item dropdown-parent"
                     ref={dropdownRef}
                     onMouseEnter={() => setCoursesHovered(true)}
-                    onMouseLeave={() => setCoursesHovered(false)}
+                    onMouseLeave={(event) => { if (!event.currentTarget.contains(document.activeElement)) setCoursesHovered(false); }}
+                    onFocus={() => setCoursesHovered(true)}
+                    onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setCoursesHovered(false); }}
+                    onKeyDown={(event) => { if (event.key === 'Escape') setCoursesHovered(false); }}
                   >
                     <button
                       type="button"
                       className={`qed-nav-btn ${isActive ? 'active' : ''}`}
                       onClick={() => handleLinkClick('courses')}
+                      aria-expanded={coursesHovered}
                     >
                       <span>{item.label}</span>
-                      <span className="qed-courses-counter">5</span>
+                      <span className="qed-courses-counter">{courseMenuItems.length}</span>
                       <svg 
                         className={`chevron-icon ${coursesHovered ? 'rotated' : ''}`} 
                         width="12" 
@@ -98,17 +122,18 @@ export default function Navbar({ activeSection = 'home', onNavigate }) {
 
                       <div className="dropdown-courses-list">
                         {courseMenuItems.map((course, idx) => (
-                          <div 
+                          <button
+                            type="button"
                             key={idx}
                             className="dropdown-course-row"
                             onClick={() => handleLinkClick('courses')}
                           >
                             <span className="course-dot" style={{ background: course.color, boxShadow: `0 0 8px ${course.color}` }} />
-                            <div className="course-row-info">
+                            <span className="course-row-info">
                               <span className="course-row-name">{course.name}</span>
                               <span className="course-row-desc">{course.desc}</span>
-                            </div>
-                          </div>
+                            </span>
+                          </button>
                         ))}
                       </div>
                     </div>
@@ -151,10 +176,13 @@ export default function Navbar({ activeSection = 'home', onNavigate }) {
           <div className="qed-nav-actions">
             {/* Mobile Toggle */}
             <button 
+              ref={mobileToggleRef}
               type="button" 
               className="qed-mobile-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle navigation"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileMenuOpen ? '✕' : '☰'}
             </button>
@@ -163,7 +191,7 @@ export default function Navbar({ activeSection = 'home', onNavigate }) {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="qed-mobile-drawer">
+          <div className="qed-mobile-drawer" id="mobile-navigation">
             {navItems.map((item) => (
               <button
                 key={item.key}
@@ -172,8 +200,8 @@ export default function Navbar({ activeSection = 'home', onNavigate }) {
                 onClick={() => handleLinkClick(item.key)}
               >
                 <span>{item.label}</span>
-                {item.key === 'courses' && <span className="mobile-badge">5 Programs</span>}
-                {item.key === 'help' && <span className="mobile-badge" style={{ color: '#DC2626', borderColor: '#DC2626' }}>Phone / Mail</span>}
+                {item.key === 'courses' && <span className="mobile-badge">{courseMenuItems.length} Programs</span>}
+                {item.key === 'help' && <span className="mobile-badge" style={{ color: '#E95617', borderColor: '#E95617' }}>Phone / Mail</span>}
               </button>
             ))}
           </div>

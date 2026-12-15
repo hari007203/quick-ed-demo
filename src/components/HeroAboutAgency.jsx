@@ -1,7 +1,7 @@
-import Hero3DVisual from './Hero3DVisual';
-import './HeroAboutAgency.css';
+import DigitalGrowthTree from './DigitalGrowthTree';
+import { ScrollDecoration } from './ScrollEffects';
 
-export default function HeroAboutAgency({ onExploreCoursesClick }) {
+export default function HeroAboutAgency({ onExploreCoursesClick, onTalkClick }) {
   const highlights = [
     {
       icon: (
@@ -51,6 +51,7 @@ export default function HeroAboutAgency({ onExploreCoursesClick }) {
 
   return (
     <section className="about-agency-section" id="about">
+      <ScrollDecoration />
       {/* Background ambient orbs in brand colors */}
       <div className="agency-orb orb-crimson" />
       <div className="agency-orb orb-forest" />
@@ -66,9 +67,7 @@ export default function HeroAboutAgency({ onExploreCoursesClick }) {
 
           {/* Hero Main Headline */}
           <h1 className="agency-hero-title hero-anim-title">
-            <span className="hero-title-line1">Engineering Elite</span> <br />
-            <span className="hero-title-line1">Careers With</span><br />
-            <span className="agency-gradient-text">Quick-Ed Solutions</span>
+            Build Skills Today. <span className="agency-gradient-text">Shape Your Career Tomorrow.</span>
           </h1>
 
           {/* Hero Lead Paragraph */}
@@ -86,12 +85,12 @@ export default function HeroAboutAgency({ onExploreCoursesClick }) {
               <span>Explore Courses</span>
               <span className="btn-arrow">→</span>
             </button>
+            <button type="button" className="agency-secondary-btn" onClick={onTalkClick}>Talk to an Expert</button>
           </div>
         </div>
 
-        {/* Right Column: Sophisticated 3D Visual */}
         <div className="agency-visual-col">
-          <Hero3DVisual />
+          <DigitalGrowthTree />
         </div>
       </div>
 

@@ -11,8 +11,8 @@
   right: 0;
   width: 100%;
   z-index: 1000;
-  /* Glassmorphism panel matching #050B08 palette */
-  background: rgba(5, 11, 8, 0.88);
+  /* Glassmorphism panel matching #150B07 palette */
+  background: rgba(21, 11, 7, 0.88);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -74,7 +74,7 @@
   font-family: var(--font-display, 'Space Grotesk', sans-serif);
   font-size: 0.92rem;
   font-weight: 500;
-  color: #94A3A0;
+  color: #BDAA98;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 10px;
@@ -89,17 +89,17 @@
 }
 
 .qed-nav-btn:hover {
-  color: #F5F7F6;
+  color: #FFF5E3;
   background: rgba(255, 255, 255, 0.05);
   border-color: rgba(255, 255, 255, 0.08);
 }
 
 /* Active pill with crimson glow underline */
 .qed-nav-btn.active {
-  color: #F5F7F6;
+  color: #FFF5E3;
   font-weight: 600;
-  background: rgba(163, 28, 27, 0.12);
-  border-color: rgba(163, 28, 27, 0.35);
+  background: rgba(217, 75, 19, 0.12);
+  border-color: rgba(217, 75, 19, 0.35);
 }
 
 .qed-nav-btn.active::after {
@@ -110,21 +110,21 @@
   right: 18px;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #A31C1B, #D92332);
-  box-shadow: 0 0 10px rgba(217, 35, 50, 0.7);
+  background: linear-gradient(90deg, #D94B13, #FF6A1C);
+  box-shadow: 0 0 10px rgba(255, 106, 28, 0.7);
 }
 
 /* ── Help button special ─────────────────────────────────────────────────── */
 .help-btn {
-  border-color: rgba(163, 28, 27, 0.35) !important;
-  background: rgba(163, 28, 27, 0.08) !important;
-  color: #F5F7F6 !important;
+  border-color: rgba(217, 75, 19, 0.35) !important;
+  background: rgba(217, 75, 19, 0.08) !important;
+  color: #FFF5E3 !important;
 }
 
 .help-btn:hover {
-  background: rgba(163, 28, 27, 0.18) !important;
-  border-color: rgba(217, 35, 50, 0.55) !important;
-  box-shadow: 0 0 18px rgba(163, 28, 27, 0.3) !important;
+  background: rgba(217, 75, 19, 0.18) !important;
+  border-color: rgba(255, 106, 28, 0.55) !important;
+  box-shadow: 0 0 18px rgba(217, 75, 19, 0.3) !important;
   color: #FFFFFF !important;
 }
 
@@ -138,28 +138,28 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #D92332;
-  background: rgba(163, 28, 27, 0.16);
+  color: #FF6A1C;
+  background: rgba(217, 75, 19, 0.16);
   padding: 2px 7px;
   border-radius: 6px;
-  border: 1px solid rgba(217, 35, 50, 0.25);
+  border: 1px solid rgba(255, 106, 28, 0.25);
 }
 
 /* ── Courses counter badge ───────────────────────────────────────────────── */
 .qed-courses-counter {
   font-size: 0.66rem;
   font-weight: 800;
-  background: #A31C1B;
+  background: #D94B13;
   color: #FFFFFF;
   padding: 2px 7px;
   border-radius: 999px;
-  box-shadow: 0 0 8px rgba(163, 28, 27, 0.55);
+  box-shadow: 0 0 8px rgba(217, 75, 19, 0.55);
   line-height: 1.4;
 }
 
 /* ── Chevron ─────────────────────────────────────────────────────────────── */
 .chevron-icon {
-  color: #6B7B76;
+  color: #907B69;
   transition: transform 0.22s ease, color 0.22s ease;
   flex-shrink: 0;
 }
@@ -167,7 +167,7 @@
 .qed-nav-btn:hover .chevron-icon,
 .chevron-icon.rotated {
   transform: rotate(180deg);
-  color: #D92332;
+  color: #FF6A1C;
 }
 
 /* ── Courses dropdown ────────────────────────────────────────────────────── */
@@ -177,7 +177,7 @@
   left: 50%;
   transform: translateX(-50%) translateY(10px);
   width: 370px;
-  background: #101B16;
+  background: #26160E;
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
   border: 1px solid rgba(255, 255, 255, 0.10);
@@ -186,7 +186,7 @@
   box-shadow:
     0 28px 56px -8px rgba(0, 0, 0, 0.88),
     0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 0 32px rgba(163, 28, 27, 0.16);
+    0 0 32px rgba(217, 75, 19, 0.16);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -211,7 +211,7 @@
   font-family: var(--font-display, 'Space Grotesk', sans-serif);
   font-size: 0.72rem;
   font-weight: 700;
-  color: #94A3A0;
+  color: #BDAA98;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -219,7 +219,7 @@
 .see-all-courses-link {
   background: transparent;
   border: none;
-  color: #D92332;
+  color: #FF6A1C;
   font-family: var(--font-display, 'Space Grotesk', sans-serif);
   font-weight: 700;
   font-size: 0.78rem;
@@ -229,7 +229,7 @@
 }
 
 .see-all-courses-link:hover {
-  color: #FF303A;
+  color: #FF7425;
   transform: translateX(2px);
 }
 
@@ -253,7 +253,7 @@
 
 .dropdown-course-row:hover {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(217, 35, 50, 0.3);
+  border-color: rgba(255, 106, 28, 0.3);
   transform: translateX(4px);
 }
 
@@ -273,12 +273,12 @@
   font-family: var(--font-display, 'Space Grotesk', sans-serif);
   font-size: 0.92rem;
   font-weight: 600;
-  color: #F5F7F6;
+  color: #FFF5E3;
 }
 
 .course-row-desc {
   font-size: 0.75rem;
-  color: #94A3A0;
+  color: #BDAA98;
   margin-top: 2px;
   line-height: 1.4;
 }
@@ -303,13 +303,13 @@
   border-radius: 10px;
   font-size: 1.2rem;
   cursor: pointer;
-  color: #F5F7F6;
+  color: #FFF5E3;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .qed-mobile-toggle:hover {
-  background: rgba(163, 28, 27, 0.2);
-  border-color: #A31C1B;
+  background: rgba(217, 75, 19, 0.2);
+  border-color: #D94B13;
 }
 
 /* ── Mobile Drawer ───────────────────────────────────────────────────────── */
@@ -318,7 +318,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 14px 20px 22px;
-  background: #0B1712;
+  background: #1D100B;
   border-bottom: 1px solid rgba(255, 255, 255, 0.10);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -333,7 +333,7 @@
   font-family: var(--font-display, 'Space Grotesk', sans-serif);
   font-size: 0.98rem;
   font-weight: 500;
-  color: #94A3A0;
+  color: #BDAA98;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 10px;
@@ -344,17 +344,17 @@
 
 .qed-mobile-link.active,
 .qed-mobile-link:hover {
-  background: rgba(163, 28, 27, 0.15);
-  color: #F5F7F6;
-  border-color: rgba(217, 35, 50, 0.4);
+  background: rgba(217, 75, 19, 0.15);
+  color: #FFF5E3;
+  border-color: rgba(255, 106, 28, 0.4);
 }
 
 .mobile-badge {
   font-size: 0.7rem;
   font-weight: 700;
   color: #FFFFFF;
-  background: rgba(163, 28, 27, 0.35);
-  border: 1px solid rgba(217, 35, 50, 0.45);
+  background: rgba(217, 75, 19, 0.35);
+  border: 1px solid rgba(255, 106, 28, 0.45);
   padding: 2px 10px;
   border-radius: 999px;
 }
@@ -362,12 +362,12 @@
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 920px) {
   .qed-navbar {
-    background: rgba(5, 11, 8, 0.94);
+    background: rgba(21, 11, 7, 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
   .qed-mobile-drawer {
-    background: #0B1712;
+    background: #1D100B;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }

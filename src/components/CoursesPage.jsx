@@ -12,9 +12,9 @@ export default function CoursesPage({ onEnrollClick }) {
       category: 'fullstack',
       title: 'Java Full Stack Development',
       badge: 'Bestseller',
-      accentColor: '#A31C1B',
-      accentRgb: '163, 28, 27',
-      accentGradient: 'linear-gradient(135deg, #A31C1B 0%, #C02725 100%)',
+      accentColor: '#D94B13',
+      accentRgb: '217, 75, 19',
+      accentGradient: 'linear-gradient(135deg, #D94B13 0%, #F05A16 100%)',
       tagline: 'Enterprise-grade Java backend paired with high-performance React frontend.',
       duration: '16 Weeks',
       projects: '8 Enterprise Projects',
@@ -32,9 +32,9 @@ export default function CoursesPage({ onEnrollClick }) {
       category: 'fullstack',
       title: 'Python Full Stack Development',
       badge: 'High Demand',
-      accentColor: '#06B6D4',
-      accentRgb: '6, 182, 212',
-      accentGradient: 'linear-gradient(135deg, #06B6D4 0%, #0284C7 100%)',
+      accentColor: '#FFB52B',
+      accentRgb: '255, 181, 43',
+      accentGradient: 'linear-gradient(135deg, #FFB52B 0%, #DF8515 100%)',
       tagline: 'Build ultra-fast modern web applications and scalable data backends.',
       duration: '14 Weeks',
       projects: '6+ Production Apps',
@@ -52,9 +52,9 @@ export default function CoursesPage({ onEnrollClick }) {
       category: 'ai',
       title: 'GenAI & Large Language Models',
       badge: 'Trending #1',
-      accentColor: '#8B5CF6',
-      accentRgb: '139, 92, 246',
-      accentGradient: 'linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%)',
+      accentColor: '#FFC52F',
+      accentRgb: '255, 197, 47',
+      accentGradient: 'linear-gradient(135deg, #FFC52F 0%, #E49A19 100%)',
       tagline: 'Master Generative AI, Retrieval Augmented Generation (RAG), and Autonomous Agents.',
       duration: '10 Weeks',
       projects: '5 Production AI Deployments',
@@ -72,9 +72,9 @@ export default function CoursesPage({ onEnrollClick }) {
       category: 'security',
       title: 'Cybersecurity & Ethical Hacking',
       badge: 'Career Accelerator',
-      accentColor: '#10B981',
-      accentRgb: '16, 185, 129',
-      accentGradient: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+      accentColor: '#E99928',
+      accentRgb: '233, 153, 40',
+      accentGradient: 'linear-gradient(135deg, #E99928 0%, #C87517 100%)',
       tagline: 'Protect digital assets, analyze live threats, and master offensive security techniques.',
       duration: '12 Weeks',
       projects: '12 Hands-on Virtual Labs',
@@ -92,9 +92,9 @@ export default function CoursesPage({ onEnrollClick }) {
       category: 'testing',
       title: 'Software Testing & QA Automation',
       badge: 'Job Ready',
-      accentColor: '#F43F5E',
-      accentRgb: '244, 63, 94',
-      accentGradient: 'linear-gradient(135deg, #F43F5E 0%, #E11D48 100%)',
+      accentColor: '#FF7043',
+      accentRgb: '255, 112, 67',
+      accentGradient: 'linear-gradient(135deg, #FF7043 0%, #E94A23 100%)',
       tagline: 'Master automation frameworks with Playwright, Selenium, and CI/CD test pipelines.',
       duration: '10 Weeks',
       projects: '4 Real Automation Suites',
@@ -309,7 +309,7 @@ export default function CoursesPage({ onEnrollClick }) {
               <button 
                 type="button" 
                 className="modal-enroll-btn"
-                style={{ background: activeCourseModal.accentGradient, color: '#FFFFFF' }}
+                style={{ background: activeCourseModal.accentGradient, color: '#150B07' }}
                 onClick={() => {
                   setEnrolledCourse(activeCourseModal.title);
                   setActiveCourseModal(null);
