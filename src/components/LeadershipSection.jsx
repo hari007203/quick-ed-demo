@@ -7,7 +7,7 @@ import './LeadershipSection.css';
 
 const biography = [
   'Gnana Aditya Neelagiri brings experience in international digital marketing, university sports marketing, technology consulting and commercial operations.',
-  'His professional background includes Sports Marketing Assistant at the University of East London, freelance digital marketing for five London-based restaurants, SAP MM Consultant at Tata Consultancy Services and retail management.',
+  'His professional background includes Sports Marketing Assistant at the University of East London, freelance digital marketing for five organisations, SAP MM Consultant at Tata Consultancy Services and retail management.',
   'At Quick Ed Solutions, he leads brand development, digital marketing, student engagement, operational coordination and project delivery, supporting organized programme launches, consistent communication and a seamless student experience.',
 ];
 const expertise = [
@@ -19,7 +19,7 @@ const expertise = [
 const experience = [
   { name: 'University of East London', role: 'Sports Marketing Assistant', icon: FiBookOpen },
   { name: 'Tata Consultancy Services', role: 'SAP MM Consultant', icon: FiBriefcase },
-  { name: 'London Businesses', role: 'Freelance digital marketing for five restaurants', icon: FiGlobe },
+  { name: 'London Businesses', role: 'Freelance digital marketing for five organisations', icon: FiGlobe },
 ];
 
 export function LeadershipProfile({ detailed = false }) {
