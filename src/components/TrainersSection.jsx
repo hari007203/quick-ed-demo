@@ -57,7 +57,7 @@ const TRAINERS = [
   },
   {
     id: 5,
-    name: 'Soft Skills Trainer',
+    name: 'Suhas Nagulapalli',
     role: 'Communication & Career Readiness Mentor',
     image: SoftSkills,
     initials: 'SS',
@@ -144,3 +144,4 @@ export default function TrainersSection() {
     </section>
   );
 }
+
