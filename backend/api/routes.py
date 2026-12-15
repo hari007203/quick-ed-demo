@@ -6,8 +6,7 @@ from functools import lru_cache
 from typing import List
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
-from core.config import DATA_DIR, TOP_K, MIN_SCORE, RATE_LIMIT_PER_MIN, MAX_MESSAGE_CHARS, PROXY_SHARED_SECRET
-from ingestion.indexer import build_chunks
+from core.config import INDEX_DIR, TOP_K, MIN_SCORE, RATE_LIMIT_PER_MIN, MAX_MESSAGE_CHARS, PROXY_SHARED_SECRET
 from rag.retriever import Retriever
 from rag.generator import generate, NOT_FOUND
 
@@ -25,7 +24,7 @@ _hits = defaultdict(deque)
 
 @lru_cache(maxsize=1)
 def get_retriever():
-    return Retriever(build_chunks(DATA_DIR))
+    return Retriever.load(INDEX_DIR)
 
 
 class Turn(BaseModel):

@@ -1,4 +1,10 @@
+import os
+# Set before importing numerical libraries to avoid large native thread pools.
+for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ[name] = "1"
+
 import re
+from threading import Lock, BoundedSemaphore
 import numpy as np
 from fastembed import TextEmbedding
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -7,13 +13,25 @@ from sklearn.metrics.pairwise import cosine_similarity
 from core.config import EMBED_MODEL
 
 _model = None
+_model_lock = Lock()
+_inference_slot = BoundedSemaphore(1)
 
 
 def get_model() -> TextEmbedding:
     global _model
-    if _model is None:
-        _model = TextEmbedding(EMBED_MODEL)
-    return _model
+    with _model_lock:
+        if _model is None:
+            _model = TextEmbedding(
+                EMBED_MODEL, cache_dir=os.getenv("FASTEMBED_CACHE_PATH"),
+                threads=1, providers=["CPUExecutionProvider"], enable_cpu_mem_arena=False,
+            )
+        return _model
+
+
+def embed_query(query):
+    with _inference_slot:
+        return np.asarray(list(get_model().query_embed(query))[0], dtype=np.float32)
+
 
 
 def _normalize(v):
@@ -60,7 +78,14 @@ class Retriever:
         self.word = TfidfVectorizer(ngram_range=(1, 2), stop_words="english", sublinear_tf=True)
         self.Xc = self.char.fit_transform(texts)
         self.Xw = self.word.fit_transform(texts)
-        self.D = _normalize(np.array(list(get_model().embed(texts)), dtype=np.float32))
+        self.D = _normalize(np.array(list(get_model().embed(texts, batch_size=8)), dtype=np.float32))
+
+    @classmethod
+    def load(cls, directory):
+        from .index_store import load_index
+        obj = cls.__new__(cls)
+        obj.chunks, obj.char, obj.word, obj.Xc, obj.Xw, obj.D = load_index(directory)
+        return obj
 
     def search(self, query: str, k: int = 5):
         lexical_query = expand(query)
@@ -68,7 +93,7 @@ class Retriever:
         sw = cosine_similarity(self.word.transform([lexical_query]), self.Xw)[0]
         lex = 0.5 * sc + 0.5 * sw
 
-        qv = _normalize(np.array(list(get_model().query_embed(query))[0], dtype=np.float32))
+        qv = _normalize(embed_query(query))
         sem_raw = self.D @ qv
         sem = (sem_raw - sem_raw.min()) / (sem_raw.max() - sem_raw.min() + 1e-9)
         lex_n = lex / (lex.max() + 1e-9)

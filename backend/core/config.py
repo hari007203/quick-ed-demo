@@ -23,3 +23,6 @@ TOP_K = int(os.getenv("TOP_K", "5"))
 MIN_SCORE = float(os.getenv("MIN_SCORE", "0.07"))
 RATE_LIMIT_PER_MIN = int(os.getenv("RATE_LIMIT_PER_MIN", "20"))
 MAX_MESSAGE_CHARS = 500
+
+_index_dir = Path(os.getenv("INDEX_DIR", "search-index"))
+INDEX_DIR = _index_dir if _index_dir.is_absolute() else BASE / _index_dir
