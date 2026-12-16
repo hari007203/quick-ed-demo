@@ -9,7 +9,7 @@
   color: var(--ivory);
 }
 .leadership-portrait { overflow: hidden; min-height: 320px; position: relative; background: #080a0b; }
-.leadership-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; object-position: center top; transform-origin: center top; transition: transform 300ms ease; }
+.leadership-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top; transform-origin: center top; transition: transform 300ms ease; }
 .leadership-portrait:hover img { transform: scale(1.05); }
 .leadership-copy { padding: clamp(24px, 4vw, 56px); min-width: 0; }
 .leadership-label { color: var(--brand-gold); font: 700 .8rem var(--font-body); text-transform: uppercase; letter-spacing: .08em; }
