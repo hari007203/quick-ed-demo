@@ -21,7 +21,7 @@ export default function Footer({ onNavigate, onBrochure }) {
 
   // Social media configuration with official brand colors
   const footerSocials = [
-    { name: 'LinkedIn', url: 'https://linkedin.com', icon: <FaLinkedin />, color: '#E79A20' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/suhas-nagulapalli-25114b450/', icon: <FaLinkedin />, color: '#E79A20' },
     { name: 'Instagram', url: 'https://www.instagram.com/quick_ed_solutions?vrfl=MTY5dndvc2xhOTZncA==', icon: <FaInstagram />, color: '#FF7043' },
     { name: 'WhatsApp', url: 'https://whatsapp.com/channel/0029VbDpypODDmFZVIBAxY0n', icon: <FaWhatsapp />, color: '#E99928' },
     { name: 'Telegram', url: 'https://t.me/QuickEdJobs', icon: <FaTelegram />, color: '#FFB52B' },

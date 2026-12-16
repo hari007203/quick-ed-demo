@@ -58,6 +58,7 @@ const TRAINERS = [
   {
     id: 5,
     name: 'Suhas Nagulapalli',
+    linkedin: 'https://www.linkedin.com/in/suhas-nagulapalli-25114b450/',
     role: 'Communication & Career Readiness Mentor',
     image: SoftSkills,
     initials: 'SS',

@@ -19,7 +19,7 @@ export default function QuickContactStrip() {
     { 
       name: 'LinkedIn', 
       icon: <FaLinkedin />, 
-      url: 'https://linkedin.com', 
+      url: 'https://www.linkedin.com/in/suhas-nagulapalli-25114b450/',
       color: '#E79A20'
     },
     { 
