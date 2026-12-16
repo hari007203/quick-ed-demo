@@ -1,7 +1,6 @@
 import CoursesSection from './CoursesSection';
 import ToolsMarquee from './ToolsMarquee';
 import WhyChooseUs from './WhyChooseUs';
-import LeadershipSection from './LeadershipSection';
 import TrainersSection from './TrainersSection';
 import LearningResources from './LearningResources';
 import QuickContactStrip from './QuickContactStrip';
@@ -11,7 +10,6 @@ export default function HomeSections({ onContact }) {
     <CoursesSection />
     <ToolsMarquee />
     <WhyChooseUs />
-    <LeadershipSection />
     <TrainersSection />
     <LearningResources />
     <QuickContactStrip />
