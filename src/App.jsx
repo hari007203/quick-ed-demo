@@ -7,7 +7,7 @@ import './corporate.css';
 import './mobile.css';
 
 const Footer = lazy(() => import('./components/Footer'));
-const LeadershipPage = lazy(() => import('./components/LeadershipSection').then(module => ({ default: module.LeadershipProfile })));
+const AboutUsPage = lazy(() => import('./components/AboutUsPage'));
 const LegalPage = lazy(() => import('./components/LegalPage'));
 const AdmissionsDialog = lazy(() => import('./components/AdmissionsDialog'));
 const BrochureModal = lazy(() => import('./components/BrochureModal'));
@@ -62,7 +62,7 @@ export default function App({ introComplete }) {
       <Navbar activeSection={activeSection} onNavigate={navigate} />
       <ScrollEffects />
       <main id="main-content">
-        {legalPage ? <Suspense fallback={null}><LegalPage page={legalPage} /></Suspense> : aboutPage ? <section className="about-leadership-page"><div className="corp-container"><header className="corp-section-head"><h1>About Us</h1><p>Quick Ed Solutions leadership and operations.</p></header><Suspense fallback={null}><LeadershipPage detailed /></Suspense></div></section> : <>
+        {legalPage ? <Suspense fallback={null}><LegalPage page={legalPage} /></Suspense> : aboutPage ? <Suspense fallback={null}><AboutUsPage /></Suspense> : <>
         <HeroAboutAgency onExploreCoursesClick={() => navigate('courses')} onTalkClick={() => navigate('contact')} />
         {introComplete && <Suspense fallback={null}><HomeSections onContact={() => navigate('contact')} /></Suspense>}
         </>}

@@ -8,6 +8,13 @@
   background: var(--brand-black);
   color: var(--ivory);
 }
+.about-leaders .leadership-panel-light { background: var(--ivory); color: var(--ink); border-color: var(--line); }
+.about-leaders .leadership-panel-light .leadership-copy > p:not(.leadership-role) { color: var(--muted); }
+.about-leaders .leadership-panel-light .leadership-experience > div { border-color: var(--line); background: var(--white); }
+.about-leaders .leadership-panel-light .leadership-experience span { color: var(--muted); }
+.about-leaders .leadership-panel-light .leadership-experience strong { color: var(--ink); }
+.about-leaders .leadership-panel-reverse .leadership-portrait { order: 2; }
+.about-leaders .leadership-panel-reverse .leadership-copy { order: 1; }
 .leadership-portrait { overflow: hidden; min-height: 320px; position: relative; background: #080a0b; }
 .leadership-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top; transform-origin: center top; transition: transform 300ms ease; }
 .leadership-portrait:hover img { transform: scale(1.05); }

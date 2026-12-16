@@ -22,7 +22,7 @@ const experience = [
   { name: 'London Businesses', role: 'Freelance digital marketing for five organisations', icon: FiGlobe },
 ];
 
-export function LeadershipProfile({ detailed = false }) {
+export function LeadershipProfile({ detailed = false, variant = 'dark', reverse = false }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const dialogRef = useDialogFocus(open, close);
@@ -37,7 +37,7 @@ export function LeadershipProfile({ detailed = false }) {
     return () => { observer.disconnect(); panel.classList.remove('leadership-revealed'); };
   }, []);
   return <>
-    <div className="leadership-panel" ref={panelRef}>
+    <div className={`leadership-panel ${variant === 'light' ? 'leadership-panel-light' : ''} ${reverse ? 'leadership-panel-reverse' : ''}`} ref={panelRef}>
       <div className="leadership-portrait"><img src={portrait} alt="Gnana Aditya Neelagiri" loading="lazy" /></div>
       <div className="leadership-copy">
         <span className="leadership-label">Leadership &amp; Operations</span>
