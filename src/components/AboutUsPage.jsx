@@ -132,7 +132,7 @@ export default function AboutUsPage() {
     <section className="about-leaders" aria-labelledby="about-leaders-title">
       <div className="about-wrap"><header className="about-section-heading"><p className="about-kicker">Leadership &amp; operations</p><h2 id="about-leaders-title">The people behind Quick Ed Solutions</h2></header>
         <FounderProfile />
-        <LeadershipProfile detailed variant="light" reverse />
+        <LeadershipProfile variant="light" reverse />
       </div>
     </section>
   </>;
