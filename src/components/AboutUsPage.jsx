@@ -11,13 +11,6 @@ const principles = [
   { title: 'Practice', icon: FiTool, text: 'Guided labs, assessed projects and shared work that connect learning to real tasks.' },
   { title: 'Progress', icon: FiTrendingUp, text: 'Visible work, feedback and steady development of skills learners can explain.' },
 ];
-const programs = [
-  'Java Full Stack Development',
-  'Python Full Stack Development',
-  'GenAI & Large Language Models',
-  'Cybersecurity & Networking',
-  'Software Testing & QA Automation',
-];
 const method = [
   { title: 'Guided practice', icon: FiCompass, text: 'Learn concepts with structured instruction and practical exercises.' },
   { title: 'Meaningful projects', icon: FiLayers, text: 'Apply skills through projects and labs across the programme.' },
@@ -28,14 +21,6 @@ const future = [
   'A growing showcase of student-designed, built and tested work.',
   'Open learning resources learners can return to as they continue learning.',
   'An alumni community that can share experience with future learners.',
-];
-const departments = [
-  ['Academics', 'Curriculum, batch planning and teaching quality.'],
-  ['Admissions & Sales', 'Programme guidance, enquiry follow-up and admissions.'],
-  ['Marketing', 'Brand communication, campaigns and digital channels.'],
-  ['Placements & Student Success', 'Career guidance, learner support and alumni connections.'],
-  ['Operations & Finance', 'Fees, accounts and day-to-day coordination.'],
-  ['Administration & Technology', 'Learning systems, technical support and administration.'],
 ];
 
 function RevealSections() {
@@ -60,11 +45,6 @@ function RevealSections() {
         <h1>Practical learning.<br /><span>Capability you can demonstrate.</span></h1>
         <p className="about-opening-copy">Quick Ed Solutions provides practical technology education across full-stack development, generative AI, cybersecurity and software testing. Learners build skills through guided instruction, hands-on work and constructive feedback.</p>
       </div>
-    </section>
-
-    <section className="about-programs about-wrap" aria-labelledby="about-programs-title">
-      <div><p className="about-kicker">Our programmes</p><h2 id="about-programs-title">Five areas of practical technology learning</h2></div>
-      <ul>{programs.map((program, index) => <li key={program} style={{ '--about-index': index }}><span>0{index + 1}</span>{program}</li>)}</ul>
     </section>
 
     <section className="about-mission-vision about-wrap" data-about-reveal>
@@ -101,12 +81,6 @@ function RevealSections() {
       </div>
     </section>
 
-    <section className="about-departments-section" data-about-reveal>
-      <div className="about-wrap">
-        <header className="about-section-heading"><p className="about-kicker">Working together</p><h2>Departments &amp; responsibilities</h2><p>Teams coordinate teaching, student support and the day-to-day work of the institute.</p></header>
-        <div className="about-department-grid">{departments.map(([title, text], index) => <article key={title} style={{ '--about-index': index }}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
-      </div>
-    </section>
   </div>;
 }
 
