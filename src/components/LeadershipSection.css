@@ -9,6 +9,8 @@
   color: var(--ivory);
 }
 .about-leaders .leadership-panel-light { background: var(--ivory); color: var(--ink); border-color: var(--line); }
+.about-leaders .leadership-panel-light .leadership-label { color: var(--accent-text); }
+.about-leaders .leadership-panel-light .leadership-role { color: var(--accent-text); }
 .about-leaders .leadership-panel-light .leadership-copy > p:not(.leadership-role) { color: var(--muted); }
 .about-leaders .leadership-panel-light .leadership-experience > div { border-color: var(--line); background: var(--white); }
 .about-leaders .leadership-panel-light .leadership-experience span { color: var(--muted); }

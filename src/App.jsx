@@ -15,7 +15,7 @@ const HomeSections = lazy(() => import('./components/HomeSections'));
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
 
 export default function App({ introComplete }) {
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState(() => window.location.hash === '#about-us' ? 'about' : 'home');
   const [brochureOpen, setBrochureOpen] = useState(false);
   const [admissionsOpen, setAdmissionsOpen] = useState(false);
   const [aboutPage, setAboutPage] = useState(() => window.location.hash === '#about-us');
@@ -30,7 +30,11 @@ export default function App({ introComplete }) {
   }, [legalPage, aboutPage, introComplete]);
 
   useEffect(() => {
-    const sync = () => setAboutPage(window.location.hash === '#about-us');
+    const sync = () => {
+      const isAboutPage = window.location.hash === '#about-us';
+      setAboutPage(isAboutPage);
+      if (isAboutPage) setActiveSection('about');
+    };
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);

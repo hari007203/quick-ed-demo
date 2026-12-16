@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FiUsers, FiTool, FiTrendingUp, FiCompass, FiLayers, FiMessageSquare } from 'react-icons/fi';
+import { FiUsers, FiTool, FiTrendingUp, FiCompass, FiLayers, FiMessageSquare, FiCode, FiCpu, FiShield, FiCheckCircle, FiBookOpen } from 'react-icons/fi';
 import SoftSkillsPortrait from '../assets/soft-skills-trainer.webp';
 import useDialogFocus from './useDialogFocus';
 import { LeadershipProfile } from './LeadershipSection';
@@ -22,6 +22,34 @@ const future = [
   'Open learning resources learners can return to as they continue learning.',
   'An alumni community that can share experience with future learners.',
 ];
+const departments = [
+  ['Academics', 'Curriculum, batch planning and trainer quality.'],
+  ['Admissions & Sales', 'Student counselling, enquiries and admissions.'],
+  ['Marketing', 'Brand communication, campaigns and digital channels.'],
+  ['Placements & Student Success', 'Career guidance, learner support and alumni connections.'],
+  ['Operations & Finance', 'Walk-in enquiries, front-desk support and facilities.'],
+  ['Administration & Technology', 'Learning systems and classroom technology.'],
+];
+
+function AboutHeroVisual() {
+  const nodes = [
+    { className: 'node-code', label: 'Full-stack', icon: FiCode },
+    { className: 'node-ai', label: 'Applied AI', icon: FiCpu },
+    { className: 'node-security', label: 'Cybersecurity', icon: FiShield },
+    { className: 'node-qa', label: 'Software testing', icon: FiCheckCircle },
+  ];
+  return <div className="about-hero-visual" role="img" aria-label="Technology education across full-stack development, applied AI, cybersecurity and software testing">
+    <svg viewBox="0 0 520 420" aria-hidden="true" focusable="false">
+      <path d="M260 208 128 92M260 208 392 92M260 208 128 328M260 208 392 328" />
+      <path d="M128 92h-42v34M392 92h42v34M128 328H86v-34M392 328h42v-34" />
+      <circle cx="128" cy="92" r="5" /><circle cx="392" cy="92" r="5" /><circle cx="128" cy="328" r="5" /><circle cx="392" cy="328" r="5" />
+    </svg>
+    <div className="about-hero-orbit about-hero-orbit-outer" aria-hidden="true" />
+    <div className="about-hero-orbit about-hero-orbit-inner" aria-hidden="true" />
+    <div className="about-hero-hub"><FiBookOpen aria-hidden="true" /><span>Learn</span><strong>Build</strong><span>Succeed</span></div>
+    {nodes.map(({ className, label, icon: Icon }) => <div className={`about-hero-node ${className}`} key={label}><Icon aria-hidden="true" /><span>{label}</span></div>)}
+  </div>;
+}
 
 function RevealSections() {
   const rootRef = useRef(null);
@@ -40,10 +68,13 @@ function RevealSections() {
 
   return <div className="about-institutional" ref={rootRef}>
     <section className="about-opening">
-      <div className="about-wrap">
-        <p className="about-kicker">Quick Ed Solutions · Learn. Build. Succeed.</p>
-        <h1>Practical learning.<br /><span>Capability you can demonstrate.</span></h1>
-        <p className="about-opening-copy">Quick Ed Solutions provides practical technology education across full-stack development, generative AI, cybersecurity and software testing. Learners build skills through guided instruction, hands-on work and constructive feedback.</p>
+      <div className="about-wrap about-opening-layout">
+        <div className="about-opening-copy-col">
+          <p className="about-kicker">Quick Ed Solutions · Learn. Build. Succeed.</p>
+          <h1>Practical learning.<br /><span>Capability you can demonstrate.</span></h1>
+          <p className="about-opening-copy">Quick Ed Solutions provides practical technology education across full-stack development, generative AI, cybersecurity and software testing. Learners build skills through guided instruction, hands-on work and constructive feedback.</p>
+        </div>
+        <AboutHeroVisual />
       </div>
     </section>
 
@@ -63,7 +94,7 @@ function RevealSections() {
     <section className="about-principles-section" data-about-reveal>
       <div className="about-wrap">
         <header className="about-section-heading"><p className="about-kicker">How we think about learning</p><h2>The 3P model</h2><p>People, practice and progress shape the experience for learners and the institute.</p></header>
-        <div className="about-card-grid about-three-grid">{principles.map(({ title, icon: Icon, text }, index) => <article className="about-editorial-card" key={title} style={{ '--about-index': index }}><Icon aria-hidden="true" /><span className="about-card-index">0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+        <div className="about-card-grid about-three-grid">{principles.map(({ title, icon: Icon, text }, index) => <article className="about-editorial-card" key={title} style={{ '--about-index': index }}><span className="about-principle-node"><Icon aria-hidden="true" /></span><span className="about-card-index">0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
       </div>
     </section>
 
@@ -78,6 +109,14 @@ function RevealSections() {
       <div className="about-wrap about-future-layout">
         <header className="about-section-heading"><p className="about-kicker">Looking ahead</p><h2>A community that keeps learning.</h2><p>Our future direction is grounded in student work, shared knowledge and connection between learners.</p></header>
         <ul>{future.map((item, index) => <li key={item} style={{ '--about-index': index }}><span>0{index + 1}</span>{item}</li>)}</ul>
+      </div>
+    </section>
+
+    <section className="about-organization-section" data-about-reveal aria-labelledby="about-organization-title">
+      <div className="about-wrap">
+        <header className="about-section-heading"><p className="about-kicker">How we are organised</p><h2 id="about-organization-title">Leadership, learning and student support</h2><p>Quick Ed Solutions brings teaching and learner support together with the teams that coordinate day-to-day delivery.</p></header>
+        <div className="about-organization-root"><span>Founder &amp; Director</span><i aria-hidden="true" /></div>
+        <div className="about-department-grid">{departments.map(([title, text], index) => <article key={title} style={{ '--about-index': index }}><span className="about-card-index">0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
       </div>
     </section>
 
@@ -108,9 +147,9 @@ function FounderProfile() {
         <p className="about-kicker">Leadership</p>
         <h3 id="about-founder-name">Suhas Chowdhary</h3>
         <p className="about-leader-role">Founder &amp; Director</p>
-        <p>Guides the institute’s vision and oversees its operations, finance and partnerships, while supporting counselling and placement activities.</p>
+        <p>Guides the institute’s direction, builds company partnerships and supports student counselling and placement activity.</p>
         <ul className="about-responsibility-list">
-          <li>Vision, fees, budgeting and hiring</li><li>Company partnerships</li><li>Counselling and placement support</li>
+          <li>Institutional direction</li><li>Company partnerships</li><li>Student counselling and placement support</li>
         </ul>
         <button className="about-profile-button" type="button" onClick={() => setOpen(true)}>View Full Profile <span aria-hidden="true">→</span></button>
       </div>
@@ -119,8 +158,8 @@ function FounderProfile() {
       <div className="about-profile-dialog" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="about-founder-dialog-title" tabIndex={-1} onClick={(event) => event.stopPropagation()}>
         <button type="button" className="about-profile-close" onClick={close} aria-label="Close founder profile">×</button>
         <p className="about-kicker">Founder &amp; Director</p><h2 id="about-founder-dialog-title">Suhas Chowdhary</h2>
-        <p>As Founder and Director, Suhas guides the institute’s vision and coordinates its operational and partnership responsibilities.</p>
-        <h3>Areas of responsibility</h3><ul><li>Vision, fees, budgeting and hiring</li><li>Company partnerships</li><li>Accounts, payroll and tax coordination</li><li>Counselling and placement support</li></ul>
+        <p>As Founder and Director, Suhas guides the institute’s direction, builds company partnerships and supports student counselling and placement activity.</p>
+        <h3>Areas of responsibility</h3><ul><li>Institutional direction</li><li>Company partnerships</li><li>Student counselling and placement support</li></ul>
       </div>
     </div>, document.body)}
   </>;

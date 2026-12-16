@@ -73,6 +73,10 @@ export default function ChatWidget({ initialOpen = false }) {
   const customPositionRef = useRef(false);
   const positionRef = useRef(null);
   const [launcherSize, setLauncherSize] = useState({ width: 52, height: 52 });
+  const [footerAvoidTop, setFooterAvoidTop] = useState(null);
+  const footerAvoidTopRef = useRef(null);
+  const [footerLauncherHidden, setFooterLauncherHidden] = useState(false);
+  const footerLauncherHiddenRef = useRef(false);
   const nextId = useRef(1);
 
   const place = useCallback((point, persist = false) => {
@@ -129,6 +133,53 @@ export default function ChatWidget({ initialOpen = false }) {
       observer?.disconnect();
     };
   }, [place]);
+
+  useEffect(() => {
+    let frame = 0;
+    const updateFooterClearance = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const footer = document.querySelector('.qed-footer-root');
+        const launcher = launcherRef.current;
+        if (!footer || !launcher) return;
+        const footerRect = footer.getBoundingClientRect();
+        const launcherRect = launcher.getBoundingClientRect();
+        const footerVisible = footerRect.top < window.innerHeight && footerRect.bottom > 0;
+        let nextTop = null;
+        let hideLauncher = false;
+        if (footerVisible) {
+          const baseTop = customPositionRef.current && positionRef.current
+            ? positionRef.current.y
+            : window.innerHeight - launcherRect.height - (window.innerWidth <= 520 ? 12 : 24);
+          if (baseTop + launcherRect.height > footerRect.top && baseTop < footerRect.bottom) {
+            const availableTop = footerRect.top - launcherRect.height - 12;
+            hideLauncher = availableTop < MARGIN;
+            nextTop = Math.max(MARGIN, Math.round(availableTop / 4) * 4);
+          }
+        }
+        if (nextTop !== footerAvoidTopRef.current) {
+          footerAvoidTopRef.current = nextTop;
+          setFooterAvoidTop(nextTop);
+        }
+        if (hideLauncher !== footerLauncherHiddenRef.current) {
+          footerLauncherHiddenRef.current = hideLauncher;
+          setFooterLauncherHidden(hideLauncher);
+        }
+      });
+    };
+    const footer = document.querySelector('.qed-footer-root');
+    const resizeObserver = footer && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateFooterClearance) : null;
+    if (footer) resizeObserver?.observe(footer);
+    window.addEventListener('scroll', updateFooterClearance, { passive: true });
+    window.addEventListener('resize', updateFooterClearance);
+    updateFooterClearance();
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updateFooterClearance);
+      window.removeEventListener('resize', updateFooterClearance);
+      resizeObserver?.disconnect();
+    };
+  }, []);
 
   const pointerDown = (event) => {
     if (!event.isPrimary || event.button !== 0) return;
@@ -429,10 +480,15 @@ export default function ChatWidget({ initialOpen = false }) {
         onPointerCancel={pointerEnd}
         onLostPointerCapture={pointerEnd}
         onKeyDown={moveWithKeyboard}
-        style={customPosition && position ? { left: position.x, top: position.y, right: 'auto', bottom: 'auto' } : undefined}
+        style={customPosition && position
+          ? { left: position.x, top: footerAvoidTop === null ? position.y : Math.min(position.y, footerAvoidTop), right: 'auto', bottom: 'auto', visibility: footerLauncherHidden ? 'hidden' : undefined, pointerEvents: footerLauncherHidden ? 'none' : undefined }
+          : footerAvoidTop !== null
+            ? { left: 'auto', right: window.innerWidth <= 520 ? 12 : 24, top: footerAvoidTop, bottom: 'auto', visibility: footerLauncherHidden ? 'hidden' : undefined, pointerEvents: footerLauncherHidden ? 'none' : undefined }
+            : undefined}
         aria-label="Need help? Chat with us"
         aria-description="Drag to move, or use arrow keys. Hold Shift for larger steps."
         aria-expanded={open}
+        aria-hidden={footerLauncherHidden || undefined}
       >
         <FiMessageCircle className="qed-chat-pill-icon" aria-hidden="true" />
         <span className="qed-chat-launcher-copy">
