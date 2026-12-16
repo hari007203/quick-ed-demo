@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FiBriefcase, FiGlobe, FiBookOpen } from 'react-icons/fi';
-import portrait from '../assets/gnana-portrait.webp';
+import portrait from '../assets/gnana-marketing-lead.jpg';
 import useDialogFocus from './useDialogFocus';
 import './LeadershipSection.css';
 
@@ -74,3 +74,4 @@ export default function LeadershipSection() {
     <div className="corp-container"><LeadershipProfile /></div>
   </section>;
 }
+
