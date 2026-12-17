@@ -87,11 +87,12 @@
 .about-department-grid p { color: var(--muted); font-size: .84rem; line-height: 1.5; }
 .about-leaders { padding: clamp(60px, 8vw, 96px) 0; background: var(--cream); }
 .about-leaders > .about-wrap > .about-section-heading { margin-inline: auto; text-align: center; }
-.about-leader-card { display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); overflow: hidden; min-height: 500px; margin-top: 28px; border: 1px solid var(--dark-line); border-radius: var(--radius-card); background: var(--brand-black); color: var(--ivory); }
+.about-leader-card { display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); overflow: hidden; height: 560px; min-height: 560px; margin-top: 28px; border: 1px solid var(--dark-line); border-radius: var(--radius-card); background: var(--brand-black); color: var(--ivory); }
 .about-leader-card + .leadership-panel { margin-top: 24px; }
-.about-leaders .leadership-panel { min-height: 500px; }
-.about-leaders .leadership-panel .leadership-portrait { min-height: 500px; }
-.about-leader-portrait { position: relative; min-width: 0; min-height: 500px; overflow: hidden; background: #ebe6e3; }
+.about-leaders .leadership-panel { height: 560px; min-height: 560px; }
+.about-leaders .leadership-panel .leadership-copy { align-self: center; }
+.about-leaders .leadership-panel .leadership-portrait, .about-leader-portrait { height: 100%; min-height: 0; }
+.about-leader-portrait { position: relative; min-width: 0; overflow: hidden; background: #ebe6e3; }
 .about-leader-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transition: transform 300ms ease; }
 .about-leader-card:hover .about-leader-portrait img { transform: scale(1.035); }
 .about-leader-copy { align-self: center; min-width: 0; padding: clamp(26px, 5vw, 64px); }
@@ -157,10 +158,15 @@
   .about-leader-copy { padding: 26px 22px; }
 }
 @media (max-width: 760px) {
-  .about-leader-card { grid-template-columns: 1fr; min-height: 0; }
-  .about-leader-portrait { aspect-ratio: 4 / 5; min-height: 0; }
-  .about-leaders .leadership-panel { min-height: 0; }
-  .about-leaders .leadership-panel .leadership-portrait { aspect-ratio: 4 / 5; min-height: 0; }
+  .about-leader-card { grid-template-columns: 1fr; height: auto; min-height: 0; }
+  .about-leader-portrait { height: auto; aspect-ratio: 4 / 5; min-height: 0; }
+  .about-leaders .leadership-panel { height: auto; min-height: 0; }
+  .about-leaders .leadership-panel-reverse { grid-template-columns: 1fr; }
+  .about-leaders .leadership-panel-reverse .leadership-copy, .about-leaders .leadership-panel-reverse .leadership-portrait { order: 0; }
+  .about-leaders .leadership-panel .leadership-portrait { height: auto; aspect-ratio: 4 / 5; min-height: 0; }
+  .about-leaders .leadership-experience { gap: 8px; margin: 16px 0; }
+  .about-leaders .leadership-experience > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 3px 9px; align-items: center; padding: 10px 12px; }
+  .about-leaders .leadership-experience svg { grid-row: 1 / span 2; align-self: center; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .about-institutional [data-about-reveal], .about-institutional [data-about-reveal] [style*="--about-index"] { opacity: 1 !important; transform: none !important; transition: none !important; }

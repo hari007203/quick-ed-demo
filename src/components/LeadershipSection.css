@@ -15,6 +15,7 @@
 .about-leaders .leadership-panel-light .leadership-experience > div { border-color: var(--line); background: var(--white); }
 .about-leaders .leadership-panel-light .leadership-experience span { color: var(--muted); }
 .about-leaders .leadership-panel-light .leadership-experience strong { color: var(--ink); }
+.about-leaders .leadership-panel-reverse { grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); }
 .about-leaders .leadership-panel-reverse .leadership-portrait { order: 2; }
 .about-leaders .leadership-panel-reverse .leadership-copy { order: 1; }
 .leadership-portrait { overflow: hidden; min-height: 320px; position: relative; background: #080a0b; }
