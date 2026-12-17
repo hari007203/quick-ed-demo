@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FiUsers, FiTool, FiTrendingUp, FiCompass, FiLayers, FiMessageSquare, FiCode, FiCpu, FiShield, FiCheckCircle, FiBookOpen } from 'react-icons/fi';
+import { FiUsers, FiTool, FiTrendingUp, FiCompass, FiLayers, FiMessageSquare } from 'react-icons/fi';
 import SoftSkillsPortrait from '../assets/soft-skills-trainer.webp';
+import quickEdLogo from '../assets/quick-ed-logo.webp';
 import useDialogFocus from './useDialogFocus';
 import { LeadershipProfile } from './LeadershipSection';
 import './AboutUsPage.css';
@@ -31,23 +32,63 @@ const departments = [
   ['Administration & Technology', 'Learning systems and classroom technology.'],
 ];
 
+const brandPhilosophy = [
+  { title: 'Knowledge with purpose.', text: 'Develop understanding through guided learning, mentorship and meaningful feedback.' },
+  { title: 'Capability through practice.', text: 'Create, experiment and apply knowledge through practical experience.' },
+  { title: 'Confidence to move forward.', text: 'Build professional readiness and grow with confidence in the next stage of your journey.' },
+];
+
 function AboutHeroVisual() {
-  const nodes = [
-    { className: 'node-code', label: 'Full-stack', icon: FiCode },
-    { className: 'node-ai', label: 'Applied AI', icon: FiCpu },
-    { className: 'node-security', label: 'Cybersecurity', icon: FiShield },
-    { className: 'node-qa', label: 'Software testing', icon: FiCheckCircle },
-  ];
-  return <div className="about-hero-visual" role="img" aria-label="Technology education across full-stack development, applied AI, cybersecurity and software testing">
-    <svg viewBox="0 0 520 420" aria-hidden="true" focusable="false">
-      <path d="M260 208 128 92M260 208 392 92M260 208 128 328M260 208 392 328" />
-      <path d="M128 92h-42v34M392 92h42v34M128 328H86v-34M392 328h42v-34" />
-      <circle cx="128" cy="92" r="5" /><circle cx="392" cy="92" r="5" /><circle cx="128" cy="328" r="5" /><circle cx="392" cy="328" r="5" />
-    </svg>
-    <div className="about-hero-orbit about-hero-orbit-outer" aria-hidden="true" />
-    <div className="about-hero-orbit about-hero-orbit-inner" aria-hidden="true" />
-    <div className="about-hero-hub"><FiBookOpen aria-hidden="true" /><span>Learn</span><strong>Build</strong><span>Succeed</span></div>
-    {nodes.map(({ className, label, icon: Icon }) => <div className={`about-hero-node ${className}`} key={label}><Icon aria-hidden="true" /><span>{label}</span></div>)}
+  const [activeTab, setActiveTab] = useState(0);
+  const [assembled, setAssembled] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window));
+  const [playReveal, setPlayReveal] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !('IntersectionObserver' in window));
+  const artRef = useRef(null);
+
+  useEffect(() => {
+    const art = artRef.current;
+    if (!art) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setPlayReveal(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.25 });
+    observer.observe(art);
+    return () => observer.disconnect();
+  }, []);
+
+  const handleRevealEnd = (event) => {
+    if (event.animationName === 'about-logo-final') {
+      setAssembled(true);
+      setPlayReveal(false);
+    }
+  };
+  const handleTabKeyDown = (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const nextTab = event.key === 'Home' ? 0 : event.key === 'End' ? brandPhilosophy.length - 1
+      : (activeTab + (event.key === 'ArrowRight' ? 1 : brandPhilosophy.length - 1)) % brandPhilosophy.length;
+    setActiveTab(nextTab);
+    event.currentTarget.parentElement.querySelector(`[data-tab-index="${nextTab}"]`)?.focus();
+  };
+
+  return <div className="about-opening-right">
+    <div className={`about-brand-art${playReveal ? ' is-playing' : ''}${assembled ? ' is-assembled' : ''}`} ref={artRef} onAnimationEnd={handleRevealEnd} aria-label="Quick Ed Solutions logo">
+      <img className="about-brand-image about-brand-final" src={quickEdLogo} alt="Quick Ed Solutions — Learn. Build. Succeed." width="896" height="732" fetchPriority="high" />
+      <img className="about-brand-image about-brand-letter about-brand-letter-q" src={quickEdLogo} alt="" aria-hidden="true" width="896" height="732" />
+      <img className="about-brand-image about-brand-letter about-brand-letter-e" src={quickEdLogo} alt="" aria-hidden="true" width="896" height="732" />
+      <img className="about-brand-image about-brand-word" src={quickEdLogo} alt="" aria-hidden="true" width="896" height="732" />
+    </div>
+    <div className="about-brand-philosophy">
+      <div className="about-brand-tabs" role="tablist" aria-label="Explore our brand philosophy" onKeyDown={handleTabKeyDown}>
+        {['Learn', 'Build', 'Succeed'].map((label, index) => <button key={label} type="button" role="tab" id={`about-brand-tab-${index}`} data-tab-index={index} aria-selected={activeTab === index} aria-controls="about-brand-panel" tabIndex={activeTab === index ? 0 : -1} onClick={() => setActiveTab(index)}>{label}</button>)}
+      </div>
+      <div className="about-brand-explain" id="about-brand-panel" role="tabpanel" aria-labelledby={`about-brand-tab-${activeTab}`} aria-live="polite" key={activeTab}>
+        <h2>{brandPhilosophy[activeTab].title}</h2>
+        <p>{brandPhilosophy[activeTab].text}</p>
+      </div>
+    </div>
   </div>;
 }
 
@@ -70,9 +111,9 @@ function RevealSections() {
     <section className="about-opening">
       <div className="about-wrap about-opening-layout">
         <div className="about-opening-copy-col">
-          <p className="about-kicker">Quick Ed Solutions · Learn. Build. Succeed.</p>
-          <h1>Practical learning.<br /><span>Capability you can demonstrate.</span></h1>
-          <p className="about-opening-copy">Quick Ed Solutions provides practical technology education across full-stack development, generative AI, cybersecurity and software testing. Learners build skills through guided instruction, hands-on work and constructive feedback.</p>
+          <p className="about-kicker">Purpose · Practice · Progress</p>
+          <h1>Learning with purpose.<br /><span>Building what’s next.</span></h1>
+          <p className="about-opening-copy">Quick Ed Solutions is a technology education institute focused on practical learning, purposeful teaching and the confidence to turn knowledge into capability. Our philosophy is simple: Learn. Build. Succeed.</p>
         </div>
         <AboutHeroVisual />
       </div>
