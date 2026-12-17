@@ -9,6 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), 'dist');
 const production = Boolean(process.env.RAILWAY_ENVIRONMENT_ID || process.env.NODE_ENV === 'production');
 const upstream = new URL(process.env.API_INTERNAL_URL || 'http://127.0.0.1:8000');
 const secret = process.env.PROXY_SHARED_SECRET || '';
+const proxySecret = secret ? Buffer.from(secret, 'utf8').toString('base64url') : '';
 const allowedOrigins = (process.env.PUBLIC_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean);
 if (production && (!process.env.API_INTERNAL_URL || secret.length < 32)) {
   throw new Error('Set API_INTERNAL_URL and a PROXY_SHARED_SECRET of at least 32 characters.');
@@ -66,7 +67,7 @@ http.createServer(async (req, res) => {
       const edgeIp = process.env.RAILWAY_ENVIRONMENT_ID && isIP(req.headers['x-real-ip'] || '') ? req.headers['x-real-ip'] : req.socket.remoteAddress;
       const response = await fetch(new URL('/api/chat', upstream), {
         method: 'POST', body: Buffer.concat(parts), signal: AbortSignal.timeout(65000), redirect: 'error',
-        headers: { 'Content-Type': 'application/json', ...(secret ? { 'X-QE-Proxy-Secret': secret } : {}),
+        headers: { 'Content-Type': 'application/json', ...(proxySecret ? { 'X-QE-Proxy-Secret': proxySecret } : {}),
           'X-QE-Client-IP': edgeIp || 'unknown' },
       });
       return respond(res, response.status, await response.text(), 'application/json; charset=utf-8');

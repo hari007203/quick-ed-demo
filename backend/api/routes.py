@@ -1,3 +1,5 @@
+import base64
+import binascii
 import re
 import time
 import hmac
@@ -55,7 +57,12 @@ def _limit(ip):
 def chat(body: ChatIn, request: Request):
     if PROXY_SHARED_SECRET:
         supplied = request.headers.get("x-qe-proxy-secret", "")
-        if not hmac.compare_digest(supplied, PROXY_SHARED_SECRET):
+        try:
+            padding = "=" * (-len(supplied) % 4)
+            supplied_bytes = base64.b64decode(supplied + padding, altchars=b"-_", validate=True)
+        except (binascii.Error, ValueError):
+            supplied_bytes = b""
+        if not hmac.compare_digest(supplied_bytes, PROXY_SHARED_SECRET.encode("utf-8")):
             raise HTTPException(403, "Proxy authentication required.")
     client = request.headers.get("x-qe-client-ip") if PROXY_SHARED_SECRET else None
     _limit(client or (request.client.host if request.client else "x"))

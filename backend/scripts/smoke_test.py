@@ -1,4 +1,5 @@
 import json
+import base64
 import os
 import subprocess
 import sys
@@ -13,7 +14,7 @@ from scripts.profile_memory import report
 def request(path, payload=None, secret=None):
     headers = {"Content-Type": "application/json"}
     if secret:
-        headers["X-QE-Proxy-Secret"] = secret
+        headers["X-QE-Proxy-Secret"] = base64.urlsafe_b64encode(secret.encode("utf-8")).decode("ascii").rstrip("=")
     req = urllib.request.Request("http://127.0.0.1:8295" + path,
                                  data=json.dumps(payload).encode() if payload else None,
                                  headers=headers)
@@ -22,7 +23,7 @@ def request(path, payload=None, secret=None):
 
 
 if __name__ == "__main__":
-    secret = "local-test-secret-12345678901234567890"
+    secret = "local-test–secret-12345678901234567890"
     env = {**os.environ, "PROXY_SHARED_SECRET": secret}
     env.pop("GROQ_API_KEY", None)  # No external requests in the smoke test.
     server = subprocess.Popen([sys.executable, "-m", "uvicorn", "main:app",

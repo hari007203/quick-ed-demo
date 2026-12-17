@@ -1,4 +1,5 @@
 import ctypes
+import base64
 import json
 import os
 import time
@@ -40,7 +41,7 @@ if __name__ == "__main__":
     with TestClient(app) as client:
         report("startup")
         assert client.get("/health").status_code == 200
-        headers = {"X-QE-Proxy-Secret": PROXY_SHARED_SECRET}
+        headers = {"X-QE-Proxy-Secret": base64.urlsafe_b64encode(PROXY_SHARED_SECRET.encode("utf-8")).decode("ascii").rstrip("=")}
         if PROXY_SHARED_SECRET:
             assert client.post("/api/chat", json={"message": "courses"}).status_code == 403
         for question in ("What courses do you offer?", "Tell me about Java full stack", "What tools are used for cybersecurity?"):
