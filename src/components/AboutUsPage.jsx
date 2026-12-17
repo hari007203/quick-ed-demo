@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FiUsers, FiTool, FiTrendingUp, FiCompass, FiLayers, FiMessageSquare } from 'react-icons/fi';
-import SoftSkillsPortrait from '../assets/soft-skills-trainer.webp';
+import FounderPortrait from '../assets/suhas-founder-about.png';
 import quickEdLogo from '../assets/quick-ed-logo.webp';
 import useDialogFocus from './useDialogFocus';
 import { LeadershipProfile } from './LeadershipSection';
@@ -183,7 +183,7 @@ function FounderProfile() {
   }, []);
   return <>
     <article className="about-leader-card about-leader-founder" ref={cardRef} aria-labelledby="about-founder-name">
-      <div className="about-leader-portrait"><img src={SoftSkillsPortrait} alt="Suhas Chowdhary, Founder and Director" loading="lazy" /></div>
+      <div className="about-leader-portrait"><img src={FounderPortrait} alt="Suhas Chowdhary, Founder and Director" loading="lazy" /></div>
       <div className="about-leader-copy">
         <p className="about-kicker">Leadership</p>
         <h3 id="about-founder-name">Suhas Chowdhary</h3>
